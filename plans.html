@@ -21,6 +21,11 @@
         <div id="test-banner" class="hidden p-3 rounded-lg bg-amber-50 border border-amber-300 text-sm text-amber-900">
             <strong>Test mode.</strong> No real charges. Pay with card <code>4242 4242 4242 4242</code>, any future date, any 3-digit CVC, any ZIP.
         </div>
+        <ol id="steps" hidden class="flex flex-wrap items-center gap-2 text-sm text-gray-500" aria-label="Steps">
+            <li class="text-green-700 font-semibold">✓ Create account</li><li>→</li>
+            <li id="step-plan" class="font-semibold text-blue-900">② Choose plan</li><li>→</li>
+            <li id="step-start">③ Start your legacy</li>
+        </ol>
         <div id="message" class="text-sm font-medium" role="status"></div>
 
         <section id="current" class="bg-white shadow rounded-lg p-6 border border-gray-200"></section>

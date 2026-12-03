@@ -231,7 +231,7 @@ async function main() {
   if (def.notice) root.append(el('p', { class: 'mb-6 p-3 rounded-lg bg-amber-50 border border-amber-200 text-sm text-amber-900', text: def.notice }));
 
   const [{ data: tenant }, { data: saved, error: loadError }] = await Promise.all([
-    supabase.from('tenants').select('tier').eq('id', session.user.id).maybeSingle(),
+    supabase.from('tenants').select('tier, first_name, last_name, city, state').eq('id', session.user.id).maybeSingle(),
     supabase.from('modules_data').select('payload').eq('tenant_id', session.user.id).eq('module_number', def.number).maybeSingle(),
   ]);
   const tier = effectiveTier(tenant?.tier);
@@ -248,7 +248,12 @@ async function main() {
   }
   if (loadError) showMessage(message, 'Could not load your saved answers. Please refresh before editing.', 'error');
 
-  const original = saved?.payload || {};
+  // First visit: start from what the customer already told us at sign-up.
+  const original = saved?.payload || (def.prefill && tenant ? def.prefill(tenant) : {});
+  if (new URLSearchParams(location.search).get('welcome') === '1') {
+    root.append(el('p', { class: 'mb-6 p-3 rounded-lg bg-green-50 border border-green-200 text-sm text-green-900',
+      text: 'Step 3 of 3: Welcome! We filled in what you gave us at sign-up. Add what you know now; you can come back and finish any time.' }));
+  }
   const form = el('form', { class: 'space-y-6' }, def.sections.map(s => drawSection(s, original, tier)));
   const saveBtn = el('button', { type: 'submit', class: 'w-full bg-blue-900 text-white font-medium py-2 rounded-lg hover:bg-blue-800 disabled:opacity-60', text: `Save Module ${def.code}` });
   form.append(saveBtn);
