@@ -11,7 +11,7 @@ export default {
   minTier: 2,
   sections: [
     { kind: 'repeat', key: 'personal_messages', title: 'Personal Messages (Delivered 0–30 Days After Passing)', itemLabel: 'Message', addLabel: '+ Add Message',
-      maxRows: { 2: 5, 3: 15 },
+      maxRows: { 2: 5 },
       fields: [
         { key: 'recipient_name', label: 'Recipient', type: 'text', width: 'half', required: true },
         { key: 'relationship', label: 'Relationship', type: 'select', width: 'half', options: RELATIONSHIPS },
@@ -22,7 +22,7 @@ export default {
         { key: 'message', label: 'Your Message', type: 'textarea', rows: 8, required: true },
       ]},
     { kind: 'repeat', key: 'legacy_forever', title: 'Legacy Forever Milestone Messages (1–15 Years After Passing)', itemLabel: 'Milestone Message', addLabel: '+ Add Milestone Message',
-      intro: 'Each milestone message is a Legacy Forever event, purchased separately (Tier 4 includes 1 free event, Tier 5 includes 3). You can write them now; purchasing is completed from your Plans & Billing page.',
+      intro: 'Each milestone message is a Legacy Forever event, purchased separately (Tier 3 includes 1 free event, Tier 4 includes 3). You can write them now; purchasing is completed from your Plans & Billing page.',
       fields: [
         { key: 'recipient_name', label: 'Recipient', type: 'text', width: 'half', required: true },
         { key: 'recipient_email', label: 'Recipient Email', type: 'email', width: 'half', required: true },

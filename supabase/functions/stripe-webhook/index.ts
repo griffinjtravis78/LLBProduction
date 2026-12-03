@@ -60,7 +60,7 @@ async function handleSubscription(sub: any, deleted: boolean) {
   }).eq('id', tenant.id);
   if (error) throw error;
 
-  if (tier >= 4) {
+  if (tier >= 3) {   // Tier 3 includes 1 free Legacy Forever event, Tier 4 includes 3
     const { error: e2 } = await admin.rpc('grant_complimentary_credits', { p_tenant: tenant.id, p_tier: tier });
     if (e2) throw e2;
   }

@@ -1,9 +1,9 @@
 // POST /functions/v1/billing-checkout   (signed-in customers only)
-// Body: { kind: 'plan', tier: 1-5, interval: 'month' | 'year' }
+// Body: { kind: 'plan', tier: 1-4, interval: 'month' | 'year' }
 //    or { kind: 'legacy_forever', quantity: 1-15 }
 // Returns { url } for a Stripe Checkout page.
 import { createClient } from 'jsr:@supabase/supabase-js@2';
-import { stripe, pricesByLookup, json, corsHeaders, pickOrigin, PLAN_STATUSES_WITH_ACCESS } from '../_shared/stripe.ts';
+import { stripe, pricesByLookup, json, corsHeaders, pickOrigin, PLAN_STATUSES_WITH_ACCESS, MAX_TIER } from '../_shared/stripe.ts';
 
 const env = (k: string) => Deno.env.get(k) ?? '';
 
@@ -42,7 +42,7 @@ Deno.serve(async (req) => {
     if (body.kind === 'plan') {
       const tier = Number(body.tier);
       const interval = body.interval === 'year' ? 'year' : 'month';
-      if (!(tier >= 1 && tier <= 5)) return json({ error: 'Choose a plan from Tier 1 to Tier 5.' }, 400, origin);
+      if (!(tier >= 1 && tier <= MAX_TIER)) return json({ error: `Choose a plan from Tier 1 to Tier ${MAX_TIER}.` }, 400, origin);
       if (PLAN_STATUSES_WITH_ACCESS.includes(tenant.subscription_status ?? '')) {
         return json({ error: 'You already have a plan. Use Manage Billing to change it.', usePortal: true }, 409, origin);
       }
@@ -70,7 +70,7 @@ Deno.serve(async (req) => {
       const quantity = Math.floor(Number(body.quantity));
       if (!(quantity >= 1 && quantity <= 15)) return json({ error: 'Choose 1 to 15 events.' }, 400, origin);
       if (!(tenant.tier >= 2)) return json({ error: 'Legacy Forever events are available on Tier 2 and above.' }, 403, origin);
-      const key = `llb_lf_event_t${Math.min(tenant.tier, 5)}`;
+      const key = `llb_lf_event_t${Math.min(tenant.tier, MAX_TIER)}`;
       const prices = await pricesByLookup(secret, [key]);
       const session = await stripe(secret, 'POST', 'checkout/sessions', {
         mode: 'payment',

@@ -2,11 +2,12 @@
 // Uses Stripe's REST API directly (no SDK) so it runs the same on Supabase
 // Edge Functions today and on AWS Lambda (Node 20+) later.
 
+// 4 customer tiers (decided Dec 2, 2026).
+export const MAX_TIER = 4;
 export const QUOTA_BYTES: Record<number, number> = {
   0: 0, 1: 0, 2: 0,
-  3: 500 * 1024 ** 2,      // 500 MB
-  4: 5 * 1024 ** 3,        // 5 GB
-  5: 25 * 1024 ** 3,       // 25 GB
+  3: 5 * 1024 ** 3,        // Legacy Vault: 5 GB
+  4: 25 * 1024 ** 3,       // Concierge & Legacy Delivery: 25 GB
 };
 
 export const PLAN_STATUSES_WITH_ACCESS = ['active', 'trialing', 'past_due'];
@@ -94,8 +95,8 @@ export async function verifyStripeSignature(payload: string, header: string | nu
 export function tierFromSubscription(sub: any): number {
   const price = sub?.items?.data?.[0]?.price;
   const fromMeta = Number(price?.metadata?.tier);
-  if (fromMeta >= 1 && fromMeta <= 5) return fromMeta;
-  const m = String(price?.product ?? '').match(/^llb_tier_([1-5])$/);
+  if (fromMeta >= 1 && fromMeta <= MAX_TIER) return fromMeta;
+  const m = String(price?.product ?? '').match(/^llb_tier_([1-4])$/);
   return m ? Number(m[1]) : 0;
 }
 

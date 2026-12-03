@@ -15,6 +15,7 @@ check('multiple v1 sigs ok', await verifyStripeSignature(payload, `t=${t},v1=dea
 check('origin allowed', pickOrigin('https://llb.example.com', 'https://llb.example.com,http://localhost:8000') === 'https://llb.example.com');
 check('foreign origin replaced', pickOrigin('https://evil.com', 'https://llb.example.com') === 'https://llb.example.com');
 check('tier from price metadata', tierFromSubscription({ items: { data: [{ price: { metadata: { tier: '4' }, product: 'x' } }] } }) === 4);
+check('retired tier 5 not granted', tierFromSubscription({ items: { data: [{ price: { metadata: { tier: '5' }, product: 'llb_tier_5' } }] } }) === 0);
 check('tier from product id', tierFromSubscription({ items: { data: [{ price: { metadata: {}, product: 'llb_tier_3' } }] } }) === 3);
 check('unknown product = 0', tierFromSubscription({ items: { data: [{ price: { metadata: {}, product: 'other' } }] } }) === 0);
 console.log(fails ? `${fails} failed` : 'all passed'); process.exit(fails ? 1 : 0);
