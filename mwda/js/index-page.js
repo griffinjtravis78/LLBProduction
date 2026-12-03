@@ -18,6 +18,10 @@ export function doulaCard(d) {
     d.plan === 'member' ? el('span', { class: 'text-xs px-2 py-0.5 rounded-full bg-mwda-slate text-white', text: 'MWDA Member' })
                         : el('span', { class: 'text-xs px-2 py-0.5 rounded-full bg-slate-200 text-slate-700', text: 'Listed Doula' }),
     d.mwda_certified ? el('span', { class: 'text-xs px-2 py-0.5 rounded-full bg-mwda-gold text-white', text: '★ MWDA Certified' }) : null,
+    d.insured ? el('span', { class: 'text-xs px-2 py-0.5 rounded-full bg-sky-50 text-sky-800', text: '🛡 Insured' }) : null,
+    d.badges?.length ? el('span', { class: 'text-xs px-2 py-0.5 rounded-full border border-mwda-gold', title: d.badges.map(b => b.course).join(', '),
+      text: `🎓 ${d.badges.length} MWDA course${d.badges.length === 1 ? '' : 's'}` }) : null,
+    d.hourly_rate != null ? el('span', { class: 'text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-700', text: `$${Number(d.hourly_rate).toFixed(0)}/hr` }) : null,
     d.offers_virtual ? el('span', { class: 'text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800', text: 'Virtual' }) : null,
     d.accepting_clients ? null : el('span', { class: 'text-xs px-2 py-0.5 rounded-full bg-amber-50 text-amber-800', text: 'Not accepting new clients' }),
   ]);

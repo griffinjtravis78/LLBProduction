@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Reviewer Console — MWDA</title>
+  <link rel="icon" href="../assets/mwda-seal.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { 'mwda-slate': '#2C5B8A', 'mwda-gold': '#C9A24E', 'mwda-ink': '#2F3B48', 'mwda-cream': '#F7F3EA' } } } };</script>
+</head>
+<body class="bg-slate-50 text-mwda-ink min-h-screen">
+  <header id="site-header" class="border-b border-slate-200 bg-white"></header>
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <p class="text-sm font-semibold tracking-widest text-mwda-gold uppercase">MWDA staff only</p>
+        <h1 class="text-3xl font-semibold">Reviewer console</h1>
+      </div>
+      <nav id="tabs" class="flex gap-1"></nav>
+    </div>
+    <p id="gate" class="mt-6"></p>
+    <section id="view-doulas" class="hidden mt-5 grid lg:grid-cols-5 gap-5">
+      <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-4">
+        <div class="flex gap-2">
+          <select id="filter" class="border border-slate-300 rounded-md px-2 py-1 text-sm">
+            <option value="action">Needs action</option><option value="all">All doulas</option><option value="certified">Certified</option>
+            <option value="alerts">Monitoring alerts</option><option value="insurance">Insurance to verify</option><option value="background">Background pending</option>
+          </select>
+          <input id="search" placeholder="Search name or email" class="flex-1 border border-slate-300 rounded-md px-2 py-1 text-sm">
+        </div>
+        <ul id="queue" class="mt-3 divide-y divide-slate-100 max-h-[75vh] overflow-y-auto"></ul>
+      </div>
+      <div id="detail" class="lg:col-span-3 bg-white rounded-xl border border-slate-200 p-5 text-sm">Choose a doula on the left.</div>
+    </section>
+    <section id="view-requests" class="hidden mt-5 bg-white rounded-xl border border-slate-200 p-5"></section>
+    <section id="view-staff" class="hidden mt-5 bg-white rounded-xl border border-slate-200 p-5 max-w-2xl"></section>
+  </main>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

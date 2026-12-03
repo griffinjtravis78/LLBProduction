@@ -2,7 +2,7 @@
 // The ONLY place that changes a customer's tier, storage quota and
 // Legacy Forever credits. Every request's signature is verified.
 import { createClient } from 'jsr:@supabase/supabase-js@2';
-import { verifyStripeSignature, tierFromSubscription, QUOTA_BYTES, PLAN_STATUSES_WITH_ACCESS } from '../_shared/stripe.ts';
+import { stripe, verifyStripeSignature, tierFromSubscription, QUOTA_BYTES, PLAN_STATUSES_WITH_ACCESS } from '../_shared/stripe.ts';
 
 const env = (k: string) => Deno.env.get(k) ?? '';
 const admin = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'));
@@ -51,6 +51,30 @@ async function handleMwdaSubscription(sub: any, deleted: boolean) {
     updated_at: new Date().toISOString(),
   });
   if (error) throw error;
+}
+
+// Stripe Identity (doula driver's license check). Stores only the outcome and
+// whether the verified last name matches the legal name the doula gave us.
+async function handleIdentity(vs: any, type: string) {
+  const userId = vs.metadata?.user_id;
+  if (vs.metadata?.app !== 'mwda' || !userId) return;
+  const status = type.endsWith('.verified') ? 'verified' : type.endsWith('.requires_input') ? 'requires_input'
+    : type.endsWith('.canceled') ? 'canceled' : 'pending';
+  const update: Record<string, unknown> = { id_status: status, id_session_id: vs.id };
+  if (status === 'verified') {
+    update.id_verified_at = new Date().toISOString();
+    try {
+      const full = await stripe(env('STRIPE_SECRET_KEY'), 'GET', `identity/verification_sessions/${vs.id}`, { expand: ['verified_outputs'] });
+      const { data: o } = await admin.from('doula_onboarding').select('legal_last').eq('user_id', userId).maybeSingle();
+      const norm = (x: string) => (x ?? '').toLowerCase().replace(/[^a-z]/g, '');
+      const lastOk = !!o?.legal_last && norm(full?.verified_outputs?.last_name) === norm(o.legal_last);
+      update.id_name_match = lastOk;
+    } catch (e) { console.warn('Could not compare verified name', e); update.id_name_match = null; }
+  }
+  const { error } = await admin.from('doula_onboarding').upsert({ user_id: userId, ...update });
+  if (error) throw error;
+  await admin.from('doula_review_log').insert({ doula_id: userId, actor_email: 'stripe-identity', action: 'identity_' + status,
+    detail: status === 'verified' ? `Name match: ${update.id_name_match === null ? 'unknown' : update.id_name_match ? 'yes' : 'NO'}` : (vs.last_error?.code ?? null) });
 }
 
 async function handleCheckoutCompleted(s: any) {
@@ -129,6 +153,11 @@ Deno.serve(async (req) => {
         await handleSubscription(event.data.object, false); break;
       case 'customer.subscription.deleted':
         await handleSubscription(event.data.object, true); break;
+      case 'identity.verification_session.verified':
+      case 'identity.verification_session.requires_input':
+      case 'identity.verification_session.canceled':
+      case 'identity.verification_session.processing':
+        await handleIdentity(event.data.object, event.type); break;
       default:
         return ok('ignored');
     }
