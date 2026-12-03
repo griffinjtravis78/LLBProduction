@@ -47,63 +47,29 @@
                     <h3 class="text-lg font-semibold text-gray-800">Your Legacy Modules</h3>
                     <button id="logout-btn" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium px-3 py-1.5 rounded-lg border border-gray-300 transition">Sign Out</button>
                 </div>
-                <ul class="space-y-3">
-                    <li>
-                        <a href="modules/module-1.html" class="text-blue-900 hover:text-blue-700 font-medium flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-blue-300 transition shadow-sm">
-                            <div>
-                                <span class="block font-semibold">Module 1.0: Personal & Estate Foundation</span>
-                                <span class="text-xs text-gray-500">Core profile, primary residence, family roster, and professional contacts</span>
-                            </div>
-                            <span class="text-blue-900 font-bold">→</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="modules/module-2.html" class="text-blue-900 hover:text-blue-700 font-medium flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-blue-300 transition shadow-sm">
-                            <div>
-                                <span class="block font-semibold">Module 2.1: Physical Asset Register</span>
-                                <span class="text-xs text-gray-500">Real estate, vehicles, valuables, and jurisdictional location addresses</span>
-                            </div>
-                            <span class="text-blue-900 font-bold">→</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="modules/module-2.2.html" class="text-blue-900 hover:text-blue-700 font-medium flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-blue-300 transition shadow-sm">
-                            <div>
-                                <span class="block font-semibold">Module 2.2: Digital & Financial Vault</span>
-                                <span class="text-xs text-gray-500">Bank accounts, investments, digital credentials, and beneficiary linkages</span>
-                            </div>
-                            <span class="text-blue-900 font-bold">→</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="modules/module-3.html" class="text-blue-900 hover:text-blue-700 font-medium flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-blue-300 transition shadow-sm">
-                            <div>
-                                <span class="block font-semibold">Module 3.0: Legal & Fiduciary Representation</span>
-                                <span class="text-xs text-gray-500">Executors, POA designations, and legal counsel contact details</span>
-                            </div>
-                            <span class="text-blue-900 font-bold">→</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="modules/module-4.html" class="text-blue-900 hover:text-blue-700 font-medium flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-blue-300 transition shadow-sm">
-                            <div>
-                                <span class="block font-semibold">Module 4.0: Directive & Memorial Planning</span>
-                                <span class="text-xs text-gray-500">Final disposition preferences, preneed contracts, and memorial venues</span>
-                            </div>
-                            <span class="text-blue-900 font-bold">→</span>
-                        </a>
-                    </li>
-                </ul>
+                <ul id="module-list" class="space-y-3"></ul>
             </div>
         </div>
     </main>
 
     <footer class="bg-white border-t border-gray-200 py-4 text-center text-xs text-gray-500">
-        © 2026 Griffin Property and Holdings LLC. All rights reserved.
+        © 2026 Life's Legacy Blueprint, a Simmons &amp; Griffin Ventures company. All rights reserved.
     </footer>
 
     <script type="module">
         import { supabase } from './js/supabase-config.js';
+        import { el } from './js/core.js';
+        import { MODULES } from './js/modules/registry.js';
+
+        // Dashboard list is built from the module registry
+        document.getElementById('module-list').append(...MODULES.map(m =>
+            el('li', {}, el('a', { href: `module.html?m=${m.code}`, class: 'text-blue-900 hover:text-blue-700 font-medium flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-blue-300 transition shadow-sm' }, [
+                el('div', {}, [
+                    el('span', { class: 'block font-semibold', text: `Module ${m.code}: ${m.title}` }),
+                    el('span', { class: 'text-xs text-gray-500', text: m.summary }),
+                ]),
+                el('span', { class: 'text-blue-900 font-bold', text: '→' }),
+            ]))));
 
         const authActionBtn = document.getElementById('auth-action-btn');
         const emailInput = document.getElementById('email');
@@ -151,6 +117,12 @@
         }
 
         checkSession();
+
+        // BL-10: explain why a module page sent the user back here
+        if (new URLSearchParams(location.search).get('signin') === 'required') {
+            messageDiv.textContent = 'Please sign in to open your Legacy Modules.';
+            messageDiv.className = 'mt-4 text-sm font-medium text-blue-900';
+        }
 
         // Handle Sign In / Sign Up Action
         authActionBtn.addEventListener('click', async () => {
