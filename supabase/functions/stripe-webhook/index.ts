@@ -69,8 +69,16 @@ async function handleSubscription(sub: any, deleted: boolean) {
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return new Response('Method not allowed', { status: 405 });
   const payload = await req.text();
-  const valid = await verifyStripeSignature(payload, req.headers.get('Stripe-Signature'), env('STRIPE_WEBHOOK_SECRET'));
-  if (!valid) return new Response('Invalid signature', { status: 400 });
+  const secret = env('STRIPE_WEBHOOK_SECRET').trim();   // ignore stray spaces/newlines from pasting
+  const valid = await verifyStripeSignature(payload, req.headers.get('Stripe-Signature'), secret);
+  if (!valid) {
+    // Diagnostics only: never logs the secret itself.
+    console.warn('Stripe signature check failed', JSON.stringify({
+      secretSet: secret.length > 0, startsWithWhsec: secret.startsWith('whsec_'), secretLength: secret.length,
+      hasSignatureHeader: !!req.headers.get('Stripe-Signature'),
+    }));
+    return new Response('Invalid signature', { status: 400 });
+  }
 
   const event = JSON.parse(payload);
   const { data: seen } = await admin.from('stripe_events').select('id').eq('id', event.id).maybeSingle();
