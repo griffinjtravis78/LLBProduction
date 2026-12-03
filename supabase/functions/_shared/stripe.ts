@@ -101,9 +101,15 @@ export function tierFromSubscription(sub: any): number {
 }
 
 // Only send customers back to our own site.
+// SITE_URLS entries may include a path (GitHub Pages serves the site under /LLBProduction),
+// so return the full allowed base whose origin matches the request, not just the origin.
 export function pickOrigin(requestOrigin: string | null, allowedCsv: string | undefined): string {
-  const allowed = (allowedCsv ?? '').split(',').map(s => s.trim().replace(/\/$/, '')).filter(Boolean);
-  if (requestOrigin && (allowed.length === 0 || allowed.includes(requestOrigin))) return requestOrigin;
-  if (allowed.length) return allowed[0];
-  throw new Error('Unknown site origin');
+  const allowed = (allowedCsv ?? '').split(',').map(s => s.trim().replace(/\/+$/, '')).filter(Boolean);
+  if (allowed.length === 0) {
+    if (requestOrigin) return requestOrigin;
+    throw new Error('Unknown site origin');
+  }
+  const originOf = (u: string) => { try { return new URL(u).origin; } catch { return ''; } };
+  const match = requestOrigin ? allowed.find(base => originOf(base) === requestOrigin) : undefined;
+  return match ?? allowed[0];
 }
