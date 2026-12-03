@@ -1,3 +1,13 @@
+-- =====================================================================
+-- WARNING: this file DROPS all LLB tables and every customer record in them.
+-- Use it ONLY to build a brand-new, empty database (e.g. a test project).
+-- NEVER run it on the live project.
+--
+-- To build a new database: run this file, then every file in
+-- supabase/migrations/ in name order. To change the live database: add a
+-- new file to supabase/migrations/ — never edit tables by hand.
+-- =====================================================================
+
 -- Drop existing tables if re-running
 drop table if exists public.professional_rosters cascade;
 drop table if exists public.professional_profiles cascade;
@@ -71,3 +81,31 @@ create policy "Users can CRUD own module data" on public.modules_data for all us
 create policy "Anyone can view active professionals" on public.professional_profiles for select using (subscription_active = true);
 create policy "Professionals can update own profile" on public.professional_profiles for update using (auth.uid() = id);
 create policy "Professionals can view assigned rosters" on public.professional_rosters for select using (auth.uid() = professional_id);
+
+-- 7. Sign-up trigger: creates the tenants row for every new account.
+--    (Already on the live project; added here so a new database matches it.)
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path to ''
+as $$
+begin
+  insert into public.tenants (id, first_name, last_name, city, state, role, tier)
+  values (
+    new.id,
+    coalesce(new.raw_user_meta_data ->> 'first_name', 'New'),
+    coalesce(new.raw_user_meta_data ->> 'last_name', 'User'),
+    coalesce(new.raw_user_meta_data ->> 'city', 'Pending'),
+    coalesce(new.raw_user_meta_data ->> 'state', 'MO'),
+    'customer',
+    0
+  );
+  return new;
+end;
+$$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
