@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificate — Midwestern Doula Association</title>
+  <link rel="icon" href="../assets/mwda-mark.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { 'mwda-slate': '#4A6585', 'mwda-gold': '#C9A66B', 'mwda-ink': '#3F4A58', 'mwda-cream': '#F7F3EA' } } } };</script>
+  <style>@media print { .no-print { display: none !important; } body { background: #fff; } @page { size: landscape; margin: 0.5in; } }</style>
+</head>
+<body class="bg-mwda-cream text-mwda-ink min-h-screen">
+  <div class="no-print max-w-4xl mx-auto px-4 pt-6 flex flex-wrap justify-between gap-3 text-sm">
+    <a href="index.html" class="text-mwda-slate hover:underline">← MWDA Training</a>
+    <form id="lookup" class="flex gap-2">
+      <input id="code" placeholder="Certificate code" class="border border-slate-300 rounded-md px-2 py-1 uppercase" aria-label="Certificate code">
+      <button class="px-3 py-1 rounded-md bg-mwda-slate text-white">Verify</button>
+    </form>
+  </div>
+  <main id="out" class="max-w-4xl mx-auto px-4 py-6"></main>
+  <script type="module">
+    import { supabase, el, fmtDate } from '../js/mwda.js';
+    const out = document.getElementById('out');
+    const code = (new URLSearchParams(location.search).get('code') ?? '').trim().toUpperCase();
+    document.getElementById('code').value = code;
+    document.getElementById('lookup').onsubmit = e => { e.preventDefault(); location.search = '?code=' + encodeURIComponent(document.getElementById('code').value.trim()); };
+
+    if (!code) {
+      out.replaceChildren(el('p', { class: 'text-slate-600', text: 'Enter a certificate code to check that an MWDA certificate is real and current.' }));
+    } else {
+      const { data } = await supabase.rpc('verify_certificate', { p_code: code });
+      const c = data?.[0];
+      if (!c) {
+        out.replaceChildren(el('div', { class: 'bg-white rounded-xl border border-red-200 p-6' }, [
+          el('h1', { class: 'text-xl font-semibold text-red-800', text: 'No certificate found' }),
+          el('p', { class: 'mt-1 text-slate-600', text: `There is no MWDA certificate with the code ${code}.` })]));
+      } else {
+        out.replaceChildren(
+          el('div', { class: `no-print mb-4 rounded-lg px-4 py-3 text-sm ${c.valid ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-900 border border-amber-200'}`,
+            text: c.valid ? `✓ Verified: this certificate is valid until ${fmtDate(c.expires_at)}.` : `This certificate expired on ${fmtDate(c.expires_at)}.` }),
+          el('article', { class: 'bg-white border-8 border-double border-mwda-gold rounded-xl px-10 py-12 text-center shadow-sm' }, [
+            el('img', { src: '../assets/mwda-mark.png', alt: '', class: 'h-16 mx-auto' }),
+            el('p', { class: 'mt-2 text-sm tracking-[0.3em] uppercase text-mwda-slate', text: 'Midwestern Doula Association' }),
+            el('h1', { class: 'mt-6 text-4xl font-serif', text: 'Certificate of Completion' }),
+            el('p', { class: 'mt-6 text-slate-600', text: 'This certifies that' }),
+            el('p', { class: 'mt-2 text-3xl font-serif text-mwda-ink', text: c.learner_name }),
+            el('p', { class: 'mt-4 text-slate-600', text: 'has successfully completed' }),
+            el('p', { class: 'mt-2 text-2xl font-semibold text-mwda-slate', text: c.course_title }),
+            el('div', { class: 'mt-10 grid grid-cols-3 gap-6 text-sm text-slate-600' }, [
+              el('div', {}, [el('div', { class: 'font-medium text-mwda-ink', text: fmtDate(c.issued_at) }), 'Date issued']),
+              el('div', {}, [el('div', { class: 'font-medium text-mwda-ink', text: code }), 'Certificate code']),
+              el('div', {}, [el('div', { class: 'font-medium text-mwda-ink', text: fmtDate(c.expires_at) }), 'Valid until']),
+            ]),
+            el('p', { class: 'mt-8 text-xs text-slate-400', text: `Verify at ${location.origin}${location.pathname}?code=${code}` }),
+          ]),
+          el('div', { class: 'no-print mt-4 text-center' }, [el('button', { type: 'button', class: 'px-4 py-2 rounded-md bg-mwda-slate text-white', text: 'Print or save as PDF', onclick: () => print() })]),
+        );
+      }
+    }
+  </script>
+</body>
+</html>

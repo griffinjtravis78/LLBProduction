@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Midwestern Doula Association — Find an End-of-Life Doula</title>
+  <link rel="icon" href="assets/mwda-mark.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { 'mwda-slate': '#4A6585', 'mwda-gold': '#C9A66B', 'mwda-ink': '#3F4A58', 'mwda-cream': '#F7F3EA' } } } };</script>
+</head>
+<body class="bg-white text-mwda-ink min-h-screen flex flex-col">
+  <header id="site-header" class="border-b border-slate-200 bg-white"></header>
+
+  <section class="bg-mwda-cream">
+    <div class="max-w-6xl mx-auto px-4 py-14 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <p class="text-sm font-semibold tracking-widest text-mwda-gold uppercase">Midwestern Doula Association</p>
+        <h1 class="mt-2 text-4xl font-semibold leading-tight">Compassionate support at the end of life, close to home.</h1>
+        <p class="mt-4 text-lg text-slate-600">End-of-life doulas offer comfort, presence and practical help to people who are dying and to the families who love them. Find a doula near you, or join the MWDA as a doula.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#find" class="px-5 py-3 rounded-md bg-mwda-slate text-white font-medium hover:bg-mwda-ink">Find a doula</a>
+          <a href="join.html" class="px-5 py-3 rounded-md border border-mwda-slate text-mwda-slate font-medium hover:bg-white">I'm a doula</a>
+        </div>
+      </div>
+      <img src="assets/mwda-mark.png" alt="MWDA" class="w-full max-w-md mx-auto">
+    </div>
+  </section>
+
+  <main class="flex-1">
+    <section id="find" class="max-w-6xl mx-auto px-4 py-12">
+      <h2 class="text-2xl font-semibold">Find a doula</h2>
+      <p class="mt-1 text-slate-600">Every doula listed here is an MWDA member or a paid listed doula. Members who completed the MWDA certification show the <strong>MWDA Certified</strong> badge.</p>
+      <form id="search-form" class="mt-5 grid sm:grid-cols-[1fr_220px_auto] gap-3">
+        <input id="q" type="search" placeholder="Name, city or service (e.g. vigil, legacy)" class="border border-slate-300 rounded-md px-3 py-2" aria-label="Search">
+        <select id="state" class="border border-slate-300 rounded-md px-3 py-2" aria-label="State"><option value="">All states</option></select>
+        <button class="px-5 py-2 rounded-md bg-mwda-slate text-white font-medium hover:bg-mwda-ink">Search</button>
+      </form>
+      <p id="result-count" class="mt-4 text-sm text-slate-500"></p>
+      <div id="results" class="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <section class="bg-mwda-cream">
+      <div class="max-w-6xl mx-auto px-4 py-12">
+        <h2 class="text-2xl font-semibold">For doulas</h2>
+        <p class="mt-1 text-slate-600">Create your profile once and choose how you want to be part of the MWDA.</p>
+        <div id="plan-cards" class="mt-6 grid md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 text-sm text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-wrap justify-between gap-3">
+      <span>© Midwestern Doula Association, a division of Simmons &amp; Griffin Ventures</span>
+      <a class="hover:text-mwda-ink" href="../index.html">Life • Legacy • Bereavement (LLB)</a>
+    </div>
+  </footer>
+  <script type="module" src="js/index-page.js"></script>
+</body>
+</html>

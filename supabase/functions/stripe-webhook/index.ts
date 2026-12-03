@@ -20,7 +20,41 @@ async function findTenant(metaTenantId: string | undefined, customerId: string |
   return null;
 }
 
+// MWDA doula plans (member / listing). Identified by metadata.app = 'mwda'
+// on the subscription, or by the price's metadata.division = 'mwda'.
+const isMwda = (obj: any) =>
+  obj?.metadata?.app === 'mwda' || obj?.items?.data?.[0]?.price?.metadata?.division === 'mwda';
+
+async function handleMwdaSubscription(sub: any, deleted: boolean) {
+  let userId = sub.metadata?.user_id as string | undefined;
+  if (!userId) {
+    const { data } = await admin.from('doula_memberships').select('user_id').eq('stripe_customer_id', sub.customer).maybeSingle();
+    userId = data?.user_id;
+  }
+  if (!userId) { console.warn('No doula for subscription', sub.id); return; }
+  const { data: current } = await admin.from('doula_memberships').select('stripe_subscription_id').eq('user_id', userId).maybeSingle();
+  // Ignore a late "deleted" event for an older subscription that has been replaced.
+  if (deleted && current?.stripe_subscription_id && current.stripe_subscription_id !== sub.id) return;
+
+  const item = sub.items?.data?.[0];
+  const lookup = item?.price?.lookup_key ?? '';
+  const plan = sub.metadata?.plan === 'listing' || lookup === 'mwda_listing_only_annual' ? 'listing' : 'member';
+  const periodEnd = item?.current_period_end ?? sub.current_period_end;
+  const { error } = await admin.from('doula_memberships').upsert({
+    user_id: userId,
+    plan,
+    status: deleted ? 'canceled' : sub.status,
+    stripe_customer_id: sub.customer,
+    stripe_subscription_id: sub.id,
+    current_period_end: periodEnd ? new Date(periodEnd * 1000).toISOString() : null,
+    cancel_at_period_end: !!sub.cancel_at_period_end,
+    updated_at: new Date().toISOString(),
+  });
+  if (error) throw error;
+}
+
 async function handleCheckoutCompleted(s: any) {
+  if (s.metadata?.app === 'mwda') return;   // MWDA plans are handled from the subscription events
   const tenantId = s.client_reference_id ?? s.metadata?.tenant_id;
   if (!tenantId) return;
   if (s.metadata?.kind === 'plan') {
@@ -39,6 +73,7 @@ async function handleCheckoutCompleted(s: any) {
 }
 
 async function handleSubscription(sub: any, deleted: boolean) {
+  if (isMwda(sub)) return handleMwdaSubscription(sub, deleted);
   const tenant = await findTenant(sub.metadata?.tenant_id, sub.customer);
   if (!tenant) { console.warn('No tenant for subscription', sub.id); return; }
   // Ignore late events about an older subscription the customer has since replaced.

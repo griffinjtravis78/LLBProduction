@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doula Profile — Midwestern Doula Association</title>
+  <link rel="icon" href="assets/mwda-mark.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { 'mwda-slate': '#4A6585', 'mwda-gold': '#C9A66B', 'mwda-ink': '#3F4A58', 'mwda-cream': '#F7F3EA' } } } };</script>
+</head>
+<body class="bg-mwda-cream text-mwda-ink min-h-screen">
+  <header id="site-header" class="border-b border-slate-200 bg-white"></header>
+  <main class="max-w-4xl mx-auto px-4 py-10">
+    <a href="index.html#find" class="text-sm text-mwda-slate hover:underline">← Back to the directory</a>
+    <div id="profile" class="mt-4"><p class="text-slate-500">Loading…</p></div>
+  </main>
+  <script type="module">
+    import { supabase, el, stateName, renderHeader, fmtDate, MWDA_BASE } from './js/mwda.js';
+    renderHeader('find');
+    const host = document.getElementById('profile');
+    const id = new URLSearchParams(location.search).get('id');
+    const safeUrl = u => { try { const x = new URL(u.startsWith('http') ? u : 'https://' + u); return ['http:', 'https:'].includes(x.protocol) ? x.href : null; } catch { return null; } };
+
+    const { data, error } = id ? await supabase.rpc('get_doula', { p_id: id }) : { data: [] };
+    const d = data?.[0];
+    if (error || !d) {
+      host.replaceChildren(el('div', { class: 'bg-white rounded-xl p-8 border border-slate-200' }, [
+        el('h1', { class: 'text-xl font-semibold', text: 'This profile is not available' }),
+        el('p', { class: 'mt-2 text-slate-600', text: 'The doula may have hidden their profile or their listing may have ended.' }),
+      ]));
+    } else {
+      document.title = `${d.first_name} ${d.last_name} — MWDA Doula`;
+      const initials = `${d.first_name?.[0] ?? ''}${d.last_name?.[0] ?? ''}`.toUpperCase();
+      const site = d.website ? safeUrl(d.website) : null;
+      const row = (label, value) => value ? el('div', { class: 'py-2 border-b border-slate-100 grid grid-cols-[160px_1fr] gap-3' }, [
+        el('div', { class: 'text-sm text-slate-500', text: label }), el('div', { class: 'text-sm' }, [value])]) : null;
+      host.replaceChildren(el('article', { class: 'bg-white rounded-xl border border-slate-200 overflow-hidden' }, [
+        el('div', { class: 'p-8 flex flex-col sm:flex-row gap-6 items-start' }, [
+          d.photo_url ? el('img', { src: d.photo_url, alt: `${d.first_name} ${d.last_name}`, class: 'h-32 w-32 rounded-full object-cover border border-slate-200' })
+                      : el('div', { class: 'h-32 w-32 rounded-full bg-mwda-cream text-mwda-slate flex items-center justify-center text-4xl font-semibold', text: initials }),
+          el('div', { class: 'flex-1' }, [
+            el('h1', { class: 'text-3xl font-semibold', text: `${d.first_name} ${d.last_name}${d.credentials ? ', ' + d.credentials : ''}` }),
+            el('p', { class: 'mt-1 text-slate-600', text: [d.city, stateName(d.state)].filter(Boolean).join(', ') +
+              (d.service_radius_miles ? ` · serves within ${d.service_radius_miles} miles` : '') }),
+            el('div', { class: 'mt-3 flex flex-wrap gap-2' }, [
+              d.plan === 'member' ? el('span', { class: 'text-xs px-2 py-1 rounded-full bg-mwda-slate text-white', text: 'MWDA Member' })
+                                  : el('span', { class: 'text-xs px-2 py-1 rounded-full bg-slate-200 text-slate-700', text: 'Listed Doula' }),
+              d.mwda_certified ? el('span', { class: 'text-xs px-2 py-1 rounded-full bg-mwda-gold text-white', text: '★ MWDA Certified' }) : null,
+              d.offers_virtual ? el('span', { class: 'text-xs px-2 py-1 rounded-full bg-emerald-50 text-emerald-800', text: 'Offers virtual support' }) : null,
+              el('span', { class: `text-xs px-2 py-1 rounded-full ${d.accepting_clients ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-800'}`,
+                text: d.accepting_clients ? 'Accepting new clients' : 'Not accepting new clients' }),
+            ]),
+          ]),
+        ]),
+        d.bio ? el('section', { class: 'px-8 pb-6' }, [el('h2', { class: 'font-semibold', text: 'About' }),
+          el('p', { class: 'mt-2 whitespace-pre-line text-slate-700', text: d.bio })]) : null,
+        el('section', { class: 'px-8 pb-8' }, [
+          el('h2', { class: 'font-semibold mb-2', text: 'Details' }),
+          row('Services', d.services?.length ? d.services.join(', ') : null),
+          row('Languages', d.languages?.length ? d.languages.join(', ') : null),
+          row('Experience', d.years_experience != null ? `${d.years_experience} year${d.years_experience === 1 ? '' : 's'}` : null),
+          row('Other certifications', d.outside_certifications),
+          row('MWDA certificates', d.certificates?.length ? el('ul', {}, d.certificates.map(c => el('li', {}, [
+            `${c.course} (valid until ${fmtDate(c.expires)}) — `,
+            el('a', { class: 'text-mwda-slate underline', href: `${MWDA_BASE}learn/certificate.html?code=${encodeURIComponent(c.code)}`, text: 'verify' }),
+          ]))) : null),
+          row('Email', d.public_email ? el('a', { class: 'text-mwda-slate underline', href: `mailto:${d.public_email}`, text: d.public_email }) : null),
+          row('Phone', d.public_phone ? el('a', { class: 'text-mwda-slate underline', href: `tel:${d.public_phone.replace(/[^0-9+]/g, '')}`, text: d.public_phone }) : null),
+          row('Website', site ? el('a', { class: 'text-mwda-slate underline', href: site, target: '_blank', rel: 'noopener noreferrer', text: d.website }) : null),
+        ]),
+      ]));
+    }
+  </script>
+</body>
+</html>

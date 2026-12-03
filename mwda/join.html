@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join the MWDA — Doula Sign Up</title>
+  <link rel="icon" href="assets/mwda-mark.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { 'mwda-slate': '#4A6585', 'mwda-gold': '#C9A66B', 'mwda-ink': '#3F4A58', 'mwda-cream': '#F7F3EA' } } } };</script>
+</head>
+<body class="bg-mwda-cream text-mwda-ink min-h-screen">
+  <div id="test-banner"></div>
+  <header id="site-header" class="border-b border-slate-200 bg-white"></header>
+  <main class="max-w-5xl mx-auto px-4 py-10">
+    <ol id="steps" class="flex flex-wrap gap-2 text-sm mb-6"></ol>
+
+    <!-- Step 1: account -->
+    <section id="account-step" class="hidden max-w-lg mx-auto bg-white rounded-xl border border-slate-200 p-6">
+      <div class="flex border-b border-slate-200 mb-5" role="tablist">
+        <button id="tab-signup" class="flex-1 pb-2 font-medium border-b-2" type="button">Create doula account</button>
+        <button id="tab-signin" class="flex-1 pb-2 font-medium border-b-2" type="button">Sign in</button>
+      </div>
+      <form id="signup-form" class="space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block text-sm">First name<input id="su-first" required maxlength="80" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+          <label class="block text-sm">Last name<input id="su-last" required maxlength="80" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block text-sm">City<input id="su-city" required maxlength="80" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+          <label class="block text-sm">State<select id="su-state" required class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"><option value="">Choose…</option></select></label>
+        </div>
+        <label class="block text-sm">Email<input id="su-email" type="email" required autocomplete="email" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+        <label class="block text-sm">Password (at least 8 characters)<input id="su-password" type="password" required minlength="8" autocomplete="new-password" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+        <label class="flex gap-2 text-sm text-slate-600"><input id="su-agree" type="checkbox" required class="mt-1">I confirm the information in my profile will be accurate and I agree to the MWDA scope-of-practice and ethics guidelines.</label>
+        <button class="w-full py-2 rounded-md bg-mwda-slate text-white font-medium hover:bg-mwda-ink">Create account &amp; choose a plan</button>
+        <p class="text-xs text-slate-500">One account works for the MWDA site, MWDA training, and LLB.</p>
+      </form>
+      <form id="signin-form" class="space-y-3 hidden">
+        <label class="block text-sm">Email<input id="si-email" type="email" required autocomplete="email" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+        <label class="block text-sm">Password<input id="si-password" type="password" required autocomplete="current-password" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+        <button class="w-full py-2 rounded-md bg-mwda-slate text-white font-medium hover:bg-mwda-ink">Sign in</button>
+      </form>
+      <p id="account-msg"></p>
+    </section>
+
+    <!-- Step 2: plan -->
+    <section id="plan-step" class="hidden">
+      <h1 class="text-2xl font-semibold">Choose how you join the MWDA</h1>
+      <p class="mt-1 text-slate-600">Both plans list you in the public doula directory. MWDA Membership also includes free access to all MWDA training with the same login.</p>
+      <div id="plan-cards" class="mt-6 grid md:grid-cols-2 gap-6"></div>
+      <p id="plan-msg"></p>
+    </section>
+  </main>
+  <script type="module" src="js/join-page.js"></script>
+</body>
+</html>
