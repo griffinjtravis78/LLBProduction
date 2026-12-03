@@ -33,6 +33,20 @@ Two rules:
    migration. The database refuses to save answers for modules that aren't in the
    catalog, or that the customer's tier doesn't include (`min_tier`).
 
+## Billing (Stripe)
+
+`plans.html` lets customers choose a tier, buy Legacy Forever events and open
+Stripe's billing portal. Server code lives in `supabase/functions/`:
+
+- `billing-checkout` creates Stripe Checkout pages (plans and Legacy Forever events)
+- `billing-portal` opens the Stripe customer portal
+- `stripe-webhook` is the **only** code that changes a customer's tier, storage
+  quota and Legacy Forever credits, after verifying Stripe's signature
+
+Prices are found by `lookup_key` (`llb_tier_2_monthly`, `llb_tier_2_setup`,
+`llb_lf_event_t3`, …), so prices can change in Stripe without code changes.
+First-time setup: see `docs/STRIPE-SETUP.md`.
+
 ## Changing the database
 
 Never change tables by hand in the Supabase dashboard. Add a new file to

@@ -45,8 +45,12 @@
             <div id="nav-modules" class="mt-8 hidden border-t border-gray-200 pt-6">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-lg font-semibold text-gray-800">Your Legacy Modules</h3>
+                    <div class="flex items-center">
+                    <a href="plans.html" class="text-xs bg-white hover:bg-gray-50 text-blue-900 font-medium px-3 py-1.5 rounded-lg border border-blue-900 transition mr-2">Plans &amp; Billing</a>
                     <button id="logout-btn" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium px-3 py-1.5 rounded-lg border border-gray-300 transition">Sign Out</button>
+                    </div>
                 </div>
+                <div id="plan-banner"></div>
                 <ul id="module-list" class="space-y-3"></ul>
             </div>
         </div>
@@ -65,6 +69,12 @@
         async function renderModules(session) {
             const { data: tenant } = await supabase.from('tenants').select('tier').eq('id', session.user.id).maybeSingle();
             const tier = effectiveTier(tenant?.tier);
+            document.getElementById('plan-banner').replaceChildren(tier === 0
+                ? el('div', { class: 'mb-4 p-4 rounded-lg bg-blue-50 border border-blue-200 text-sm text-blue-900 flex flex-wrap justify-between items-center gap-3' }, [
+                    el('span', { text: 'Welcome! Choose a plan to unlock your Legacy Modules.' }),
+                    el('a', { href: 'plans.html', class: 'bg-blue-900 text-white font-medium px-4 py-2 rounded-lg', text: 'Choose a plan' }),
+                  ])
+                : '');
             const list = document.getElementById('module-list');
             list.replaceChildren(...MODULES.map(m => {
                 const locked = tier < m.minTier;

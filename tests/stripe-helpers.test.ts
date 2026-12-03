@@ -1,0 +1,20 @@
+// Unit tests for the Stripe helpers. Run: node --experimental-strip-types tests/stripe-helpers.test.ts
+import { createHmac } from 'node:crypto';
+import { formEncode, verifyStripeSignature, pickOrigin, tierFromSubscription } from '../supabase/functions/_shared/stripe.ts';
+let fails = 0; const check = (n: string, c: boolean) => { console.log((c ? 'PASS ' : 'FAIL ') + n); if (!c) fails++; };
+const enc = decodeURIComponent(formEncode({ mode: 'subscription', line_items: [{ price: 'p1', quantity: 1 }, { price: 'p2', quantity: 1 }], metadata: { tier: '2' }, lookup_keys: ['a', 'b'], skip: undefined }).join('&'));
+check('form encoding', enc === 'mode=subscription&line_items[0][price]=p1&line_items[0][quantity]=1&line_items[1][price]=p2&line_items[1][quantity]=1&metadata[tier]=2&lookup_keys[0]=a&lookup_keys[1]=b');
+const secret = 'whsec_test123', payload = '{"id":"evt_1"}', t = 1700000000;
+const sig = createHmac('sha256', secret).update(`${t}.${payload}`).digest('hex');
+check('valid signature accepted', await verifyStripeSignature(payload, `t=${t},v1=${sig}`, secret, 300, t + 10));
+check('tampered body rejected', !(await verifyStripeSignature(payload + ' ', `t=${t},v1=${sig}`, secret, 300, t + 10)));
+check('wrong secret rejected', !(await verifyStripeSignature(payload, `t=${t},v1=${sig}`, 'whsec_other', 300, t + 10)));
+check('old timestamp rejected', !(await verifyStripeSignature(payload, `t=${t},v1=${sig}`, secret, 300, t + 1000)));
+check('missing header rejected', !(await verifyStripeSignature(payload, null, secret)));
+check('multiple v1 sigs ok', await verifyStripeSignature(payload, `t=${t},v1=deadbeef,v1=${sig}`, secret, 300, t));
+check('origin allowed', pickOrigin('https://llb.example.com', 'https://llb.example.com,http://localhost:8000') === 'https://llb.example.com');
+check('foreign origin replaced', pickOrigin('https://evil.com', 'https://llb.example.com') === 'https://llb.example.com');
+check('tier from price metadata', tierFromSubscription({ items: { data: [{ price: { metadata: { tier: '4' }, product: 'x' } }] } }) === 4);
+check('tier from product id', tierFromSubscription({ items: { data: [{ price: { metadata: {}, product: 'llb_tier_3' } }] } }) === 3);
+check('unknown product = 0', tierFromSubscription({ items: { data: [{ price: { metadata: {}, product: 'other' } }] } }) === 0);
+console.log(fails ? `${fails} failed` : 'all passed'); process.exit(fails ? 1 : 0);

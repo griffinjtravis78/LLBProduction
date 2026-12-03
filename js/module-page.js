@@ -84,7 +84,8 @@ function renumber(section, list) {
 function lockedPanel(section) {
   return el('div', { class: 'p-4 rounded-lg bg-gray-50 border border-dashed border-gray-300 text-sm text-gray-600' }, [
     el('p', { class: 'font-medium text-gray-800', text: `🔒 ${section.title}` }),
-    el('p', { text: `Included with Tier ${section.minTier} and above. Upgrade your plan to unlock this section. Anything you saved here before is kept.` }),
+    el('p', { text: `Included with Tier ${section.minTier} and above. Anything you saved here before is kept.` }),
+    el('a', { href: 'plans.html', class: 'text-blue-900 underline', text: 'See plans' }),
   ]);
 }
 
@@ -237,7 +238,12 @@ async function main() {
 
   const message = el('div', { class: 'mt-4 text-sm font-medium', role: 'status' });
   if (tier < def.minTier) {
-    root.append(el('p', { class: 'p-4 rounded-lg bg-gray-50 border text-gray-700', text: `🔒 This module is included with Tier ${def.minTier} and above. Upgrade your plan to unlock it.` }), navBar(def));
+    root.append(el('div', { class: 'p-4 rounded-lg bg-gray-50 border text-gray-700 space-y-2' }, [
+      el('p', { text: tier === 0
+        ? '🔒 Choose a plan to start your Legacy Blueprint.'
+        : `🔒 This module is included with Tier ${def.minTier} and above.` }),
+      el('a', { href: 'plans.html', class: 'inline-block text-sm bg-blue-900 text-white font-medium px-4 py-2 rounded-lg', text: tier === 0 ? 'Choose a plan' : 'See plans' }),
+    ]), navBar(def));
     return;
   }
   if (loadError) showMessage(message, 'Could not load your saved answers. Please refresh before editing.', 'error');

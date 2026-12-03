@@ -47,12 +47,42 @@ with sync_playwright() as p:
     pg.goto(B + 'module.html?m=3.0'); pg.wait_for_url('**/index.html?signin=required'); pg.wait_for_timeout(300)
     check('signed-out user sent to sign-in with note', 'Please sign in' in pg.inner_text('#message'))
 
-    # ---- dashboard with tier 0 (treated as Tier 1) ----
+    # ---- dashboard with no plan (tier 0) ----
     seed(pg, 0, [])
     pg.goto(B + 'index.html'); pg.wait_for_selector('#module-list li')
     check('dashboard lists 8 modules', pg.locator('#module-list li').count() == 8)
-    check('Tier 2 modules show a lock at tier 0', '🔒' in pg.inner_text('[data-module="5.0"]') and '🔒' in pg.inner_text('[data-module="7.0"]'))
-    check('Military module 6.0 open at tier 0', '🔒' not in pg.inner_text('[data-module="6.0"]'))
+    check('no plan: every module locked', pg.locator('#module-list li', has_text='🔒').count() == 8)
+    check('no plan: "Choose a plan" banner shown', 'Choose a plan' in pg.inner_text('#plan-banner'))
+    pg.goto(B + 'module.html?m=1.0'); pg.wait_for_timeout(400)
+    check('no plan: module page asks to choose a plan', 'Choose a plan' in pg.inner_text('#module-root') and pg.locator('form').count() == 0)
+    seed(pg, 1, [])
+    pg.goto(B + 'index.html'); pg.wait_for_selector('#module-list li')
+    check('Tier 1: Tier 2 modules locked', '🔒' in pg.inner_text('[data-module="5.0"]') and '🔒' in pg.inner_text('[data-module="7.0"]'))
+    check('Tier 1: Military 6.0 open', '🔒' not in pg.inner_text('[data-module="6.0"]'))
+    check('Tier 1: no plan banner', pg.inner_text('#plan-banner').strip() == '')
+
+    # ---- Plans & Billing page ----
+    pg.evaluate("sessionStorage.setItem('mockdb', JSON.stringify({tenants:[{id:'u1',tier:0,legacy_forever_credits:0}], modules_data:[]}))")
+    pg.goto(B + 'plans.html'); pg.wait_for_selector('#plans button')
+    check('plans: test-mode banner with test card', '4242 4242 4242 4242' in pg.inner_text('#test-banner'))
+    check('plans: 5 "Choose Tier" buttons when no plan', pg.locator('#plans button', has_text='Choose Tier').count() == 5)
+    check('plans: Legacy Forever locked without plan', 'Tier 2 and above' in pg.inner_text('#legacy-forever'))
+    pg.click('#pick-year')
+    check('plans: annual prices shown', '$149 / yr' in pg.inner_text('#plans'))
+    pg.click('[data-tier="3"]'); pg.wait_for_url('**/index.html?stripe=billing-checkout')
+    inv = pg.evaluate("JSON.parse(sessionStorage.getItem('__invoked'))")
+    check('plans: Tier 3 annual sends correct checkout request', inv == {'fn': 'billing-checkout', 'body': {'kind': 'plan', 'tier': 3, 'interval': 'year'}})
+    pg.evaluate("sessionStorage.setItem('mockdb', JSON.stringify({tenants:[{id:'u1',tier:2,subscription_status:'active',billing_interval:'month',current_period_end:'2027-01-02T00:00:00Z',stripe_customer_id:'cus_1',legacy_forever_credits:1}], modules_data:[]}))")
+    pg.goto(B + 'plans.html'); pg.wait_for_selector('#plans')
+    pg.wait_for_timeout(300)
+    check('plans: current plan shown', 'Tier 2' in pg.inner_text('#current') and 'Renews' in pg.inner_text('#current'))
+    check('plans: other tiers offer Upgrade/Switch, not checkout', pg.locator('#plans button', has_text='Choose Tier').count() == 0 and pg.locator('#plans button', has_text='Upgrade').count() == 3)
+    check('plans: Tier 2 Legacy Forever price $19', '$19 per event' in pg.inner_text('#legacy-forever'))
+    pg.select_option('#legacy-forever select', '3'); pg.click('#legacy-forever button'); pg.wait_for_url('**/index.html?stripe=billing-checkout')
+    check('plans: Legacy Forever x3 request', pg.evaluate("JSON.parse(sessionStorage.getItem('__invoked'))") == {'fn': 'billing-checkout', 'body': {'kind': 'legacy_forever', 'quantity': 3}})
+    pg.goto(B + 'plans.html'); pg.wait_for_selector('#current button')
+    pg.click('#current button'); pg.wait_for_url('**/index.html?stripe=billing-portal')
+    check('plans: Manage Billing opens portal', pg.evaluate("JSON.parse(sessionStorage.getItem('__invoked'))")['fn'] == 'billing-portal')
 
     # ---- Module 1.0: safe reload, old free-text relationship kept, row caps ----
     seed(pg, 1, [{'tenant_id': 'u1', 'module_number': 1.0, 'payload': {

@@ -20,7 +20,7 @@ export const MODULES = [m1, m2_1, m2_2, m3, m4, m5, m6, m7];
 
 export const findModule = code => MODULES.find(m => m.code === code);
 
-// TEMPORARY until Wave 4 (Stripe + plan selection): accounts that haven't
-// picked a paid plan yet (tier 0) are treated as Tier 1. The database function
-// private.can_write_module applies the same rule. Remove both together.
-export const effectiveTier = tier => Math.max(Number(tier) || 0, 1);
+// Tier 0 = signed up but no plan chosen yet (plans.html). Tiers 1–5 come from
+// Stripe via the stripe-webhook Edge Function. private.can_write_module in the
+// database applies the same rule.
+export const effectiveTier = tier => Number(tier) || 0;
