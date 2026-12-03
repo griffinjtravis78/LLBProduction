@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Doula Account — MWDA</title>
+  <link rel="icon" href="assets/mwda-seal.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { 'mwda-slate': '#2C5B8A', 'mwda-gold': '#C9A24E', 'mwda-ink': '#2F3B48', 'mwda-cream': '#F7F3EA' } } } };</script>
+</head>
+<body class="bg-mwda-cream text-mwda-ink min-h-screen">
+  <div id="test-banner"></div>
+  <header id="site-header" class="border-b border-slate-200 bg-white"></header>
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-6">
+    <div id="welcome"></div>
+    <section id="membership" class="bg-white rounded-xl border border-slate-200 p-6"></section>
+    <section id="training" class="bg-white rounded-xl border border-slate-200 p-6"></section>
+
+    <section class="bg-white rounded-xl border border-slate-200 p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-semibold">My directory profile</h2>
+          <p class="text-sm text-slate-600">This is what families see in the MWDA directory. Save any time; turn on "Show my profile" when you're ready.</p>
+        </div>
+        <a id="preview-link" class="text-sm text-mwda-slate underline hidden" target="_blank">View public profile ↗</a>
+      </div>
+      <form id="profile-form" class="mt-5 space-y-5">
+        <div class="flex items-center gap-5">
+          <div id="photo-preview" class="h-24 w-24 rounded-full bg-mwda-cream overflow-hidden flex items-center justify-center text-slate-400 text-sm">No photo</div>
+          <label class="text-sm">Profile photo (JPG, PNG or WebP, up to 2 MB)
+            <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" class="block mt-1 text-sm">
+          </label>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <label class="text-sm">First name *<input name="first_name" required maxlength="80" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+          <label class="text-sm">Last name *<input name="last_name" required maxlength="80" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+          <label class="text-sm">Credentials (letters after your name)<input name="credentials" maxlength="120" placeholder="e.g. CEOLD, RN" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+        </div>
+        <div class="grid sm:grid-cols-4 gap-3">
+          <label class="text-sm sm:col-span-2">City *<input name="city" required maxlength="80" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+          <label class="text-sm">State *<select name="state" required class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"><option value="">Choose…</option></select></label>
+          <label class="text-sm">ZIP<input name="zip" maxlength="10" inputmode="numeric" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <label class="text-sm">Travel radius (miles)<input name="service_radius_miles" type="number" min="0" max="500" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+          <label class="text-sm">Years of experience<input name="years_experience" type="number" min="0" max="80" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+          <label class="text-sm">Languages (comma separated)<input name="languages" maxlength="200" placeholder="English, Spanish" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+        </div>
+        <fieldset>
+          <legend class="text-sm">Services you offer</legend>
+          <div id="services" class="mt-2 grid sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+        </fieldset>
+        <label class="block text-sm">About you (up to 4,000 characters) *
+          <textarea name="bio" required maxlength="4000" rows="6" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2" placeholder="Your approach, background, and how you support people at the end of life."></textarea>
+        </label>
+        <label class="block text-sm">Other certifications and training
+          <textarea name="outside_certifications" maxlength="1000" rows="2" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2" placeholder="e.g. INELDA End-of-Life Doula, 2023"></textarea>
+        </label>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <label class="text-sm">Public email<input name="public_email" type="email" maxlength="200" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+          <label class="text-sm">Public phone<input name="public_phone" type="tel" maxlength="40" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+          <label class="text-sm">Website<input name="website" maxlength="300" placeholder="https://" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+        </div>
+        <div class="flex flex-wrap gap-6">
+          <label class="flex items-center gap-2 text-sm"><input name="offers_virtual" type="checkbox">I offer virtual support</label>
+          <label class="flex items-center gap-2 text-sm"><input name="accepting_clients" type="checkbox">I'm accepting new clients</label>
+          <label class="flex items-center gap-2 text-sm font-medium"><input name="published" type="checkbox">Show my profile in the directory</label>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="px-5 py-2 rounded-md bg-mwda-slate text-white font-medium hover:bg-mwda-ink">Save profile</button>
+          <span id="saved-at" class="text-sm text-slate-500"></span>
+        </div>
+        <p id="profile-msg"></p>
+      </form>
+    </section>
+  </main>
+  <script type="module" src="js/account-page.js"></script>
+</body>
+</html>

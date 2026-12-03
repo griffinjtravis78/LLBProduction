@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MWDA Training — My Courses</title>
+  <link rel="icon" href="../assets/mwda-seal.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { 'mwda-slate': '#2C5B8A', 'mwda-gold': '#C9A24E', 'mwda-ink': '#2F3B48', 'mwda-cream': '#F7F3EA' } } } };</script>
+</head>
+<body class="bg-mwda-cream text-mwda-ink min-h-screen">
+  <header id="site-header" class="border-b border-slate-200 bg-white"></header>
+  <main class="max-w-5xl mx-auto px-4 py-10">
+    <p class="text-sm font-semibold tracking-widest text-mwda-gold uppercase">MWDA Learning</p>
+    <h1 class="text-3xl font-semibold">Training for end-of-life doulas</h1>
+    <p id="intro" class="mt-2 text-slate-600"></p>
+    <div id="courses" class="mt-8 grid gap-6"></div>
+  </main>
+  <script type="module">
+    import { supabase, el, renderHeader, currentSession, loadMembership, isActive, fmtDate, MWDA_BASE } from '../js/mwda.js';
+    renderHeader('learn');
+    const session = await currentSession();
+    const membership = session ? await loadMembership(session.user.id) : null;
+    const member = isActive(membership) && membership.plan === 'member';
+    const intro = document.getElementById('intro');
+    intro.textContent = member
+      ? 'Your MWDA Membership includes every course below at no extra cost. Your progress saves automatically, so you can stop and pick up where you left off.'
+      : session ? 'MWDA training is included with MWDA Membership ($199.99/year). Listing Only plans do not include training.'
+                : 'MWDA members take every course free with the same login they use for their directory profile.';
+
+    const { data: courses } = await supabase.from('lms_courses').select('*').order('sort');
+    const { data: progress } = session ? await supabase.from('lms_sco_progress').select('course_id, lesson_status').eq('user_id', session.user.id) : { data: [] };
+    const { data: certs } = session ? await supabase.from('lms_certificates').select('course_id, verify_code, expires_at').eq('user_id', session.user.id) : { data: [] };
+
+    document.getElementById('courses').replaceChildren(...(courses ?? []).map(c => {
+      const done = (progress ?? []).filter(p => p.course_id === c.id && ['completed', 'passed'].includes(p.lesson_status)).length;
+      const started = (progress ?? []).some(p => p.course_id === c.id);
+      const pct = Math.round(100 * done / c.sco_count);
+      const cert = (certs ?? []).find(x => x.course_id === c.id);
+      const action = member
+        ? el('a', { href: `player.html?course=${c.id}`, class: 'px-4 py-2 rounded-md bg-mwda-slate text-white font-medium hover:bg-mwda-ink',
+            text: cert ? 'Review course' : started ? 'Resume' : 'Start course' })
+        : el('a', { href: MWDA_BASE + (session ? (isActive(membership) ? 'account.html' : 'join.html?plan=member') : 'join.html?plan=member'),
+            class: 'px-4 py-2 rounded-md border border-mwda-slate text-mwda-slate font-medium', text: '🔒 Included with MWDA Membership' });
+      return el('article', { class: 'bg-white rounded-xl border border-slate-200 p-6' }, [
+        el('div', { class: 'flex flex-wrap items-start justify-between gap-4' }, [
+          el('div', { class: 'max-w-2xl' }, [
+            c.is_certification ? el('span', { class: 'text-xs px-2 py-0.5 rounded-full bg-mwda-gold text-white', text: 'Certification course' }) : null,
+            el('h2', { class: 'mt-1 text-xl font-semibold', text: c.title }),
+            el('p', { class: 'mt-1 text-slate-600', text: c.summary }),
+            el('p', { class: 'mt-2 text-sm text-slate-500', text: `${c.sco_count} lessons · passing score ${c.passing_score}% · certificate valid ${c.certificate_years} years` }),
+          ]),
+          action,
+        ]),
+        member && started ? el('div', { class: 'mt-4' }, [
+          el('div', { class: 'h-2 bg-slate-200 rounded-full overflow-hidden' }, [el('div', { class: 'h-full bg-mwda-gold', style: `width:${pct}%` })]),
+          el('p', { class: 'mt-1 text-sm text-slate-600', text: `${pct}% complete (${done} of ${c.sco_count} lessons)` }),
+        ]) : null,
+        cert ? el('p', { class: 'mt-3 text-sm' }, ['★ Certificate earned, valid until ' + fmtDate(cert.expires_at) + ' · ',
+          el('a', { class: 'text-mwda-slate underline', href: `certificate.html?code=${cert.verify_code}`, text: 'view certificate' })]) : null,
+      ]);
+    }));
+  </script>
+</body>
+</html>

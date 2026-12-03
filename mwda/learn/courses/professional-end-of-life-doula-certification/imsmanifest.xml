@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="eXe-MANIFEST-202611181307510M7C2C"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:imsmd="http://www.imsglobal.org/xsd/imsmd_v1p2">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+    <adlcp:location>imslrm.xml</adlcp:location>
+  </metadata>
+  <organizations default="eXe-202611181307510M7C2C">
+    <organization identifier="eXe-202611181307510M7C2C" structure="hierarchical">
+      <title>Professional End-of-Life Doula Certification &amp; Digital Estate Facilitation</title>
+      <item identifier="ITEM-ROOT-202611181307510M7C2C" isvisible="true">
+        <title>Professional End-of-Life Doula Certification &amp; Digital Estate Facilitation</title>
+        <item identifier="ITEM-page-mwlesbg6-x9jfdpu5f" identifierref="RES-page-mwlesbg6-x9jfdpu5f" isvisible="true">
+          <title>Program Overview &amp; Introduction</title>
+          <item identifier="ITEM-page-mwlrkgtc-q5f3pdkns" identifierref="RES-page-mwlrkgtc-q5f3pdkns" isvisible="true">
+            <title>Midwestern Doula Association (MWDA) Core Guiding Principles</title>
+          </item>
+          <item identifier="ITEM-page-mwlrihdg-hssdbrm8a" identifierref="RES-page-mwlrihdg-hssdbrm8a" isvisible="true">
+            <title>Student Perspective &amp; Learning Journey</title>
+          </item>
+          <item identifier="ITEM-page-mwlrlpip-f06jhhigy" identifierref="RES-page-mwlrlpip-f06jhhigy" isvisible="true">
+            <title>Curriculum Design &amp; Pedagogical Frameworks</title>
+          </item>
+          <item identifier="ITEM-page-mwlrnb4e-xvb5oc2dv" identifierref="RES-page-mwlrnb4e-xvb5oc2dv" isvisible="true">
+            <title>Multi-Modal Online Training Instructions for Students</title>
+          </item>
+        </item>
+        <item identifier="ITEM-0053c346-7951-4154-9f82-7e096b8fe2e1" identifierref="RES-0053c346-7951-4154-9f82-7e096b8fe2e1" isvisible="true">
+          <title>Module 1: Foundations of End-of-Life Care, Scope &amp; Business Operations</title>
+          <item identifier="ITEM-page-mwlf7kq1-24tw4lhsn" identifierref="RES-page-mwlf7kq1-24tw4lhsn" isvisible="true">
+            <title>Lesson 1.1: The Evolution of Modern End-of-Life Care</title>
+          </item>
+          <item identifier="ITEM-page-mwlrrtnp-q9ak3evrf" identifierref="RES-page-mwlrrtnp-q9ak3evrf" isvisible="true">
+            <title>Lesson 1.2: Scope of Practice &amp; Professional Boundaries</title>
+          </item>
+          <item identifier="ITEM-page-mwlrs4yz-qdb96lxgm" identifierref="RES-page-mwlrs4yz-qdb96lxgm" isvisible="true">
+            <title>Lesson 1.3: The Three Stages of Support &amp; Cultural Competency</title>
+          </item>
+          <item identifier="ITEM-page-mwlrseqe-avmsmsp2t" identifierref="RES-page-mwlrseqe-avmsmsp2t" isvisible="true">
+            <title>Lesson 1.4: Self-Care and Compassion Fatigue</title>
+          </item>
+        </item>
+        <item identifier="ITEM-page-mwleqako-5vl3qc5pw" identifierref="RES-page-mwleqako-5vl3qc5pw" isvisible="true">
+          <title>Module 2: The Dying Process, Clinical Literacy &amp; Meaning-Making</title>
+          <item identifier="ITEM-page-mwlrsprj-yn57sb7jh" identifierref="RES-page-mwlrsprj-yn57sb7jh" isvisible="true">
+            <title>Lesson 2.1: Clinical Literacy &amp; Physiological Signs</title>
+          </item>
+          <item identifier="ITEM-page-mwlrt0tm-i7v99wg0t" identifierref="RES-page-mwlrt0tm-i7v99wg0t" isvisible="true">
+            <title>Lesson 2.2: Non-Medical Pain Management &amp; Postmortem Breakdown</title>
+          </item>
+          <item identifier="ITEM-page-mwlrt9hq-648078w9d" identifierref="RES-page-mwlrt9hq-648078w9d" isvisible="true">
+            <title>Lesson 2.3: Specialized Practices: Life Review &amp; Legacy Projects</title>
+          </item>
+          <item identifier="ITEM-page-mwlrti9n-ay42hb8c3" identifierref="RES-page-mwlrti9n-ay42hb8c3" isvisible="true">
+            <title>Lesson 2.4: Supporting Nutrition Decisions (VSED)</title>
+          </item>
+        </item>
+        <item identifier="ITEM-page-mwleqipe-8nk8d8frz" identifierref="RES-page-mwleqipe-8nk8d8frz" isvisible="true">
+          <title>Module 3: Advance Directives, Legal Frameworks &amp; Fiduciary Coordination</title>
+          <item identifier="ITEM-page-mwlrtyh9-0uui55eqb" identifierref="RES-page-mwlrtyh9-0uui55eqb" isvisible="true">
+            <title>Lesson 3.1: Estate &amp; Legal Instruments Overview</title>
+          </item>
+          <item identifier="ITEM-page-mwlru8bp-bdeo3en12" identifierref="RES-page-mwlru8bp-bdeo3en12" isvisible="true">
+            <title>Lesson 3.2: Fiduciary Roster Management &amp; Professional Collaboration</title>
+          </item>
+          <item identifier="ITEM-page-mwlruhkv-rswd09aux" identifierref="RES-page-mwlruhkv-rswd09aux" isvisible="true">
+            <title>Lesson 3.3: Navigating Institutional Protocols</title>
+          </item>
+        </item>
+        <item identifier="ITEM-page-mwleqpyo-1m19i7ec0" identifierref="RES-page-mwleqpyo-1m19i7ec0" isvisible="true">
+          <title>Module 4: Digital Estate, Asset Catalogs &amp; Platform Integration</title>
+          <item identifier="ITEM-page-mwlruw0a-n9ifv7u14" identifierref="RES-page-mwlruw0a-n9ifv7u14" isvisible="true">
+            <title>Lesson 4.1: Cataloging Physical Assets &amp; Jurisdictional Records</title>
+          </item>
+          <item identifier="ITEM-page-mwlrv4kz-p88rompl3" identifierref="RES-page-mwlrv4kz-p88rompl3" isvisible="true">
+            <title>Lesson 4.2: The Digital &amp; Financial Vault</title>
+          </item>
+          <item identifier="ITEM-page-mwlrvdqj-kiz0aagsf" identifierref="RES-page-mwlrvdqj-kiz0aagsf" isvisible="true">
+            <title>Lesson 4.3: Software-Assisted Planning &amp; Platform Integration</title>
+          </item>
+        </item>
+        <item identifier="ITEM-page-mwleqyu1-sw8r54znd" identifierref="RES-page-mwleqyu1-sw8r54znd" isvisible="true">
+          <title>Module 5: Directive Planning, Vigils &amp; Memorial Architecture</title>
+          <item identifier="ITEM-page-mwlrvqae-5nyc9ti8n" identifierref="RES-page-mwlrvqae-5nyc9ti8n" isvisible="true">
+            <title>Lesson 5.1: Designing the Vigil Plan</title>
+          </item>
+          <item identifier="ITEM-page-mwlrvzyl-2r19glkeo" identifierref="RES-page-mwlrvzyl-2r19glkeo" isvisible="true">
+            <title>Lesson 5.2: Final Disposition Options</title>
+          </item>
+          <item identifier="ITEM-page-mwlrw8p0-enkfil849" identifierref="RES-page-mwlrw8p0-enkfil849" isvisible="true">
+            <title>Lesson 5.3: Preneed Contracts &amp; Memorial Venues</title>
+          </item>
+        </item>
+        <item identifier="ITEM-page-mwler5v1-zv6fw373x" identifierref="RES-page-mwler5v1-zv6fw373x" isvisible="true">
+          <title>Module 6: Practicum, Case Studies, Post-Death Support &amp; Certification</title>
+          <item identifier="ITEM-page-mwlrwk5o-urawgf7xp" identifierref="RES-page-mwlrwk5o-urawgf7xp" isvisible="true">
+            <title>Lesson 6.1: Supervised Fieldwork &amp; Client Hours</title>
+          </item>
+          <item identifier="ITEM-page-mwlrwt59-ejjd0sawx" identifierref="RES-page-mwlrwt59-ejjd0sawx" isvisible="true">
+            <title>Lesson 6.2: Case Study Reviews, Grief Dissonance &amp; Advanced Support Models</title>
+          </item>
+          <item identifier="ITEM-page-mwlrx3rh-f6aray691" identifierref="RES-page-mwlrx3rh-f6aray691" isvisible="true">
+            <title>Lesson 6.3: MWDA Certification Examination</title>
+          </item>
+        </item>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="RES-page-mwlesbg6-x9jfdpu5f" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlrkgtc-q5f3pdkns" type="webcontent" adlcp:scormtype="sco" href="html/midwestern-doula-association-mwda-core-guiding-pri.html">
+      <file href="html/midwestern-doula-association-mwda-core-guiding-pri.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlrihdg-hssdbrm8a" type="webcontent" adlcp:scormtype="sco" href="html/student-perspective-learning-journey.html">
+      <file href="html/student-perspective-learning-journey.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlrlpip-f06jhhigy" type="webcontent" adlcp:scormtype="sco" href="html/curriculum-design-pedagogical-frameworks.html">
+      <file href="html/curriculum-design-pedagogical-frameworks.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlrnb4e-xvb5oc2dv" type="webcontent" adlcp:scormtype="sco" href="html/multi-modal-online-training-instructions-for-stude.html">
+      <file href="html/multi-modal-online-training-instructions-for-stude.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-0053c346-7951-4154-9f82-7e096b8fe2e1" type="webcontent" adlcp:scormtype="sco" href="html/module-1-foundations-of-end-of-life-care-scope-bus.html">
+      <file href="html/module-1-foundations-of-end-of-life-care-scope-bus.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlf7kq1-24tw4lhsn" type="webcontent" adlcp:scormtype="sco" href="html/lesson-11-the-evolution-of-modern-end-of-life-care.html">
+      <file href="html/lesson-11-the-evolution-of-modern-end-of-life-care.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlrrtnp-q9ak3evrf" type="webcontent" adlcp:scormtype="sco" href="html/lesson-12-scope-of-practice-professional-boundarie.html">
+      <file href="html/lesson-12-scope-of-practice-professional-boundarie.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlrs4yz-qdb96lxgm" type="webcontent" adlcp:scormtype="sco" href="html/lesson-13-the-three-stages-of-support-cultural-com.html">
+      <file href="html/lesson-13-the-three-stages-of-support-cultural-com.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlrseqe-avmsmsp2t" type="webcontent" adlcp:scormtype="sco" href="html/lesson-14-self-care-and-compassion-fatigue.html">
+      <file href="html/lesson-14-self-care-and-compassion-fatigue.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwleqako-5vl3qc5pw" type="webcontent" adlcp:scormtype="sco" href="html/module-2-the-dying-process-clinical-literacy-meani.html">
+      <file href="html/module-2-the-dying-process-clinical-literacy-meani.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlrsprj-yn57sb7jh" type="webcontent" adlcp:scormtype="sco" href="html/lesson-21-clinical-literacy-physiological-signs.html">
+      <file href="html/lesson-21-clinical-literacy-physiological-signs.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlrt0tm-i7v99wg0t" type="webcontent" adlcp:scormtype="sco" href="html/lesson-22-non-medical-pain-management-postmortem-b.html">
+      <file href="html/lesson-22-non-medical-pain-management-postmortem-b.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlrt9hq-648078w9d" type="webcontent" adlcp:scormtype="sco" href="html/lesson-23-specialized-practices-life-review-legacy.html">
+      <file href="html/lesson-23-specialized-practices-life-review-legacy.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlrti9n-ay42hb8c3" type="webcontent" adlcp:scormtype="sco" href="html/lesson-24-supporting-nutrition-decisions-vsed.html">
+      <file href="html/lesson-24-supporting-nutrition-decisions-vsed.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwleqipe-8nk8d8frz" type="webcontent" adlcp:scormtype="sco" href="html/module-3-advance-directives-legal-frameworks-fiduc.html">
+      <file href="html/module-3-advance-directives-legal-frameworks-fiduc.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlrtyh9-0uui55eqb" type="webcontent" adlcp:scormtype="sco" href="html/lesson-31-estate-legal-instruments-overview.html">
+      <file href="html/lesson-31-estate-legal-instruments-overview.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlru8bp-bdeo3en12" type="webcontent" adlcp:scormtype="sco" href="html/lesson-32-fiduciary-roster-management-professional.html">
+      <file href="html/lesson-32-fiduciary-roster-management-professional.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlruhkv-rswd09aux" type="webcontent" adlcp:scormtype="sco" href="html/lesson-33-navigating-institutional-protocols.html">
+      <file href="html/lesson-33-navigating-institutional-protocols.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwleqpyo-1m19i7ec0" type="webcontent" adlcp:scormtype="sco" href="html/module-4-digital-estate-asset-catalogs-platform-in.html">
+      <file href="html/module-4-digital-estate-asset-catalogs-platform-in.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlruw0a-n9ifv7u14" type="webcontent" adlcp:scormtype="sco" href="html/lesson-41-cataloging-physical-assets-jurisdictiona.html">
+      <file href="html/lesson-41-cataloging-physical-assets-jurisdictiona.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlrv4kz-p88rompl3" type="webcontent" adlcp:scormtype="sco" href="html/lesson-42-the-digital-financial-vault.html">
+      <file href="html/lesson-42-the-digital-financial-vault.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlrvdqj-kiz0aagsf" type="webcontent" adlcp:scormtype="sco" href="html/lesson-43-software-assisted-planning-platform-inte.html">
+      <file href="html/lesson-43-software-assisted-planning-platform-inte.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwleqyu1-sw8r54znd" type="webcontent" adlcp:scormtype="sco" href="html/module-5-directive-planning-vigils-memorial-archit.html">
+      <file href="html/module-5-directive-planning-vigils-memorial-archit.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlrvqae-5nyc9ti8n" type="webcontent" adlcp:scormtype="sco" href="html/lesson-51-designing-the-vigil-plan.html">
+      <file href="html/lesson-51-designing-the-vigil-plan.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlrvzyl-2r19glkeo" type="webcontent" adlcp:scormtype="sco" href="html/lesson-52-final-disposition-options.html">
+      <file href="html/lesson-52-final-disposition-options.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlrw8p0-enkfil849" type="webcontent" adlcp:scormtype="sco" href="html/lesson-53-preneed-contracts-memorial-venues.html">
+      <file href="html/lesson-53-preneed-contracts-memorial-venues.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwler5v1-zv6fw373x" type="webcontent" adlcp:scormtype="sco" href="html/module-6-practicum-case-studies-post-death-support.html">
+      <file href="html/module-6-practicum-case-studies-post-death-support.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlrwk5o-urawgf7xp" type="webcontent" adlcp:scormtype="sco" href="html/lesson-61-supervised-fieldwork-client-hours.html">
+      <file href="html/lesson-61-supervised-fieldwork-client-hours.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlrwt59-ejjd0sawx" type="webcontent" adlcp:scormtype="sco" href="html/lesson-62-case-study-reviews-grief-dissonance-adva.html">
+      <file href="html/lesson-62-case-study-reviews-grief-dissonance-adva.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwlrx3rh-f6aray691" type="webcontent" adlcp:scormtype="sco" href="html/lesson-63-mwda-certification-examination.html">
+      <file href="html/lesson-63-mwda-certification-examination.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="COMMON_FILES" type="webcontent" adlcp:scormtype="asset">
+      <file href="content.dtd"/>
+      <file href="content.xml"/>
+      <file href="content/css/base.css"/>
+      <file href="content/resources/1.1.2.jpg"/>
+      <file href="content/resources/1.1.jpg"/>
+      <file href="content/resources/Gemini_Generated_Image_60hb0w60hb0w60hb.jpg"/>
+      <file href="content/resources/Gemini_Generated_Image_9mi9x49mi9x49mi9.jpg"/>
+      <file href="content/resources/Gemini_Generated_Image_b4g94kb4g94kb4g9.jpg"/>
+      <file href="content/resources/Gemini_Generated_Image_c27h4c27h4c27h4c.jpg"/>
+      <file href="content/resources/Gemini_Generated_Image_c3fc6ac3fc6ac3fc.jpg"/>
+      <file href="content/resources/Gemini_Generated_Image_c4f7f0c4f7f0c4f7.jpg"/>
+      <file href="content/resources/Gemini_Generated_Image_d4q309d4q309d4q3.jpg"/>
+      <file href="content/resources/Gemini_Generated_Image_dqm8fddqm8fddqm8.jpg"/>
+      <file href="content/resources/Gemini_Generated_Image_ink8z4ink8z4ink8.jpg"/>
+      <file href="content/resources/Gemini_Generated_Image_iz72w0iz72w0iz72.jpg"/>
+      <file href="content/resources/Gemini_Generated_Image_kirrfkirrfkirrfk.jpg"/>
+      <file href="content/resources/Gemini_Generated_Image_koct1ckoct1ckoct.jpg"/>
+      <file href="content/resources/Gemini_Generated_Image_mv0mwqmv0mwqmv0m.jpg"/>
+      <file href="content/resources/Gemini_Generated_Image_n8b10kn8b10kn8b1.jpg"/>
+      <file href="content/resources/Gemini_Generated_Image_pj0spupj0spupj0s.jpg"/>
+      <file href="content/resources/Gemini_Generated_Image_sy5of5sy5of5sy5o.jpg"/>
+      <file href="content/resources/Gemini_Generated_Image_vwdqr2vwdqr2vwdq.jpg"/>
+      <file href="content/resources/Gemini_Generated_Image_wqagb1wqagb1wqag.jpg"/>
+      <file href="content/resources/Gemini_Generated_Image_wufjw2wufjw2wufj.jpg"/>
+      <file href="content/resources/Gemini_Generated_Image_y7bh6hy7bh6hy7bh.jpg"/>
+      <file href="content/resources/MWDA logo.jpg"/>
+      <file href="content/resources/The Evolution of Modern End-of-Life Care.jpg"/>
+      <file href="content/resources/hailuo-03_Target_Duration_30_Seconds_75_80_words_spoken_at_a_warm_measured_professional_ca-0.mp4"/>
+      <file href="idevices/text/exequextsq.svg"/>
+      <file href="idevices/text/text.css"/>
+      <file href="idevices/text/text.html"/>
+      <file href="idevices/text/text.js"/>
+      <file href="imslrm.xml"/>
+      <file href="libs/SCOFunctions.js"/>
+      <file href="libs/SCORM_API_wrapper.js"/>
+      <file href="libs/bootstrap/bootstrap.bundle.min.js"/>
+      <file href="libs/bootstrap/bootstrap.min.css"/>
+      <file href="libs/common.js"/>
+      <file href="libs/common_i18n.js"/>
+      <file href="libs/exe_atools/exe_atools.css"/>
+      <file href="libs/exe_atools/exe_atools.js"/>
+      <file href="libs/exe_atools/exe_atools.png"/>
+      <file href="libs/exe_atools/exe_atools_ah.woff2"/>
+      <file href="libs/exe_atools/exe_atools_ah_ext.woff2"/>
+      <file href="libs/exe_atools/exe_atools_mo.woff2"/>
+      <file href="libs/exe_atools/exe_atools_mo_cy.woff2"/>
+      <file href="libs/exe_atools/exe_atools_mo_cy_ext.woff2"/>
+      <file href="libs/exe_atools/exe_atools_mo_ext.woff2"/>
+      <file href="libs/exe_atools/exe_atools_mo_vi.woff2"/>
+      <file href="libs/exe_atools/exe_atools_od.woff2"/>
+      <file href="libs/exe_atools/exe_atools_od_b.woff2"/>
+      <file href="libs/exe_atools/exe_atools_od_bi.woff2"/>
+      <file href="libs/exe_atools/exe_atools_od_i.woff2"/>
+      <file href="libs/exe_export.js"/>
+      <file href="libs/exe_math/LICENSE"/>
+      <file href="libs/exe_math/a11y/assistive-mml.js"/>
+      <file href="libs/exe_math/core.js"/>
+      <file href="libs/exe_math/fonts/mathjax-dsfont-font-extension/svg.js"/>
+      <file href="libs/exe_math/fonts/mathjax-mhchem-font-extension/svg.js"/>
+      <file href="libs/exe_math/fonts/mathjax-newcm-font/svg/dynamic/accents.js"/>
+      <file href="libs/exe_math/fonts/mathjax-newcm-font/svg/dynamic/arrows.js"/>
+      <file href="libs/exe_math/fonts/mathjax-newcm-font/svg/dynamic/calligraphic.js"/>
+      <file href="libs/exe_math/fonts/mathjax-newcm-font/svg/dynamic/double-struck.js"/>
+      <file href="libs/exe_math/fonts/mathjax-newcm-font/svg/dynamic/fraktur.js"/>
+      <file href="libs/exe_math/fonts/mathjax-newcm-font/svg/dynamic/math.js"/>
+      <file href="libs/exe_math/fonts/mathjax-newcm-font/svg/dynamic/monospace.js"/>
+      <file href="libs/exe_math/fonts/mathjax-newcm-font/svg/dynamic/sans-serif.js"/>
+      <file href="libs/exe_math/fonts/mathjax-newcm-font/svg/dynamic/script.js"/>
+      <file href="libs/exe_math/fonts/mathjax-newcm-font/svg/dynamic/shapes.js"/>
+      <file href="libs/exe_math/fonts/mathjax-newcm-font/svg/dynamic/symbols-b-i.js"/>
+      <file href="libs/exe_math/fonts/mathjax-newcm-font/svg/dynamic/symbols.js"/>
+      <file href="libs/exe_math/fonts/mathjax-newcm-font/svg/dynamic/variants.js"/>
+      <file href="libs/exe_math/input/asciimath.js"/>
+      <file href="libs/exe_math/input/mml.js"/>
+      <file href="libs/exe_math/input/mml/entities.js"/>
+      <file href="libs/exe_math/input/mml/extensions/mml3.js"/>
+      <file href="libs/exe_math/input/mml/extensions/mml3.sef.json"/>
+      <file href="libs/exe_math/input/tex-base.js"/>
+      <file href="libs/exe_math/input/tex.js"/>
+      <file href="libs/exe_math/input/tex/extensions/action.js"/>
+      <file href="libs/exe_math/input/tex/extensions/ams.js"/>
+      <file href="libs/exe_math/input/tex/extensions/amscd.js"/>
+      <file href="libs/exe_math/input/tex/extensions/autoload.js"/>
+      <file href="libs/exe_math/input/tex/extensions/bbox.js"/>
+      <file href="libs/exe_math/input/tex/extensions/begingroup.js"/>
+      <file href="libs/exe_math/input/tex/extensions/boldsymbol.js"/>
+      <file href="libs/exe_math/input/tex/extensions/braket.js"/>
+      <file href="libs/exe_math/input/tex/extensions/bussproofs.js"/>
+      <file href="libs/exe_math/input/tex/extensions/cancel.js"/>
+      <file href="libs/exe_math/input/tex/extensions/cases.js"/>
+      <file href="libs/exe_math/input/tex/extensions/centernot.js"/>
+      <file href="libs/exe_math/input/tex/extensions/color.js"/>
+      <file href="libs/exe_math/input/tex/extensions/colortbl.js"/>
+      <file href="libs/exe_math/input/tex/extensions/colorv2.js"/>
+      <file href="libs/exe_math/input/tex/extensions/configmacros.js"/>
+      <file href="libs/exe_math/input/tex/extensions/dsfont.js"/>
+      <file href="libs/exe_math/input/tex/extensions/empheq.js"/>
+      <file href="libs/exe_math/input/tex/extensions/enclose.js"/>
+      <file href="libs/exe_math/input/tex/extensions/extpfeil.js"/>
+      <file href="libs/exe_math/input/tex/extensions/fontsizev3.js"/>
+      <file href="libs/exe_math/input/tex/extensions/gensymb.js"/>
+      <file href="libs/exe_math/input/tex/extensions/html.js"/>
+      <file href="libs/exe_math/input/tex/extensions/mathtools.js"/>
+      <file href="libs/exe_math/input/tex/extensions/mhchem.js"/>
+      <file href="libs/exe_math/input/tex/extensions/newcommand.js"/>
+      <file href="libs/exe_math/input/tex/extensions/noerrors.js"/>
+      <file href="libs/exe_math/input/tex/extensions/noundefined.js"/>
+      <file href="libs/exe_math/input/tex/extensions/physics.js"/>
+      <file href="libs/exe_math/input/tex/extensions/require.js"/>
+      <file href="libs/exe_math/input/tex/extensions/setoptions.js"/>
+      <file href="libs/exe_math/input/tex/extensions/tagformat.js"/>
+      <file href="libs/exe_math/input/tex/extensions/texhtml.js"/>
+      <file href="libs/exe_math/input/tex/extensions/textcomp.js"/>
+      <file href="libs/exe_math/input/tex/extensions/textmacros.js"/>
+      <file href="libs/exe_math/input/tex/extensions/unicode.js"/>
+      <file href="libs/exe_math/input/tex/extensions/units.js"/>
+      <file href="libs/exe_math/input/tex/extensions/upgreek.js"/>
+      <file href="libs/exe_math/input/tex/extensions/verb.js"/>
+      <file href="libs/exe_math/loader.js"/>
+      <file href="libs/exe_math/startup.js"/>
+      <file href="libs/exe_math/tex-mml-svg.js"/>
+      <file href="libs/exe_math/ui/lazy.js"/>
+      <file href="libs/exe_math/ui/menu.js"/>
+      <file href="libs/exe_math/ui/no-dark-mode.js"/>
+      <file href="libs/exe_math/ui/safe.js"/>
+      <file href="libs/favicon.ico"/>
+      <file href="libs/jquery/jquery.min.js"/>
+      <file href="theme/config.xml"/>
+      <file href="theme/icons/activity.png"/>
+      <file href="theme/icons/agreement.png"/>
+      <file href="theme/icons/alert.png"/>
+      <file href="theme/icons/arts.png"/>
+      <file href="theme/icons/ask.png"/>
+      <file href="theme/icons/book.png"/>
+      <file href="theme/icons/calculate.png"/>
+      <file href="theme/icons/case.png"/>
+      <file href="theme/icons/chrono.png"/>
+      <file href="theme/icons/collaborative.png"/>
+      <file href="theme/icons/competencies.png"/>
+      <file href="theme/icons/diary.png"/>
+      <file href="theme/icons/diary_alt.png"/>
+      <file href="theme/icons/discuss.png"/>
+      <file href="theme/icons/download.png"/>
+      <file href="theme/icons/draw.png"/>
+      <file href="theme/icons/english.png"/>
+      <file href="theme/icons/experiment.png"/>
+      <file href="theme/icons/explore.png"/>
+      <file href="theme/icons/file.png"/>
+      <file href="theme/icons/gallery.png"/>
+      <file href="theme/icons/geography.png"/>
+      <file href="theme/icons/guide.png"/>
+      <file href="theme/icons/history.png"/>
+      <file href="theme/icons/info.png"/>
+      <file href="theme/icons/interactive.png"/>
+      <file href="theme/icons/letters.png"/>
+      <file href="theme/icons/listen.png"/>
+      <file href="theme/icons/math.png"/>
+      <file href="theme/icons/music.png"/>
+      <file href="theme/icons/nature.png"/>
+      <file href="theme/icons/objectives.png"/>
+      <file href="theme/icons/observe.png"/>
+      <file href="theme/icons/passport.png"/>
+      <file href="theme/icons/perform.png"/>
+      <file href="theme/icons/piece.png"/>
+      <file href="theme/icons/pieces.png"/>
+      <file href="theme/icons/play.png"/>
+      <file href="theme/icons/present.png"/>
+      <file href="theme/icons/reflection.png"/>
+      <file href="theme/icons/roadmap.png"/>
+      <file href="theme/icons/share.png"/>
+      <file href="theme/icons/sport.png"/>
+      <file href="theme/icons/start.png"/>
+      <file href="theme/icons/stop.png"/>
+      <file href="theme/icons/suitcase.png"/>
+      <file href="theme/icons/technology.png"/>
+      <file href="theme/icons/think.png"/>
+      <file href="theme/icons/think_alt.png"/>
+      <file href="theme/icons/video.png"/>
+      <file href="theme/img/icons.png"/>
+      <file href="theme/img/licenses.gif"/>
+      <file href="theme/screenshot.png"/>
+      <file href="theme/style.css"/>
+      <file href="theme/style.js"/>
+    </resource>
+  </resources>
+</manifest>

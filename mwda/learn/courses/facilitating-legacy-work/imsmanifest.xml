@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="eXe-MANIFEST-20261122162619RBBFU5"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:imsmd="http://www.imsglobal.org/xsd/imsmd_v1p2">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+    <adlcp:location>imslrm.xml</adlcp:location>
+  </metadata>
+  <organizations default="eXe-20261122162619RBBFU5">
+    <organization identifier="eXe-20261122162619RBBFU5" structure="hierarchical">
+      <title>Facilitating Legacy Work at the End of Life</title>
+      <item identifier="ITEM-ROOT-20261122162619RBBFU5" isvisible="true">
+        <title>Facilitating Legacy Work at the End of Life</title>
+        <item identifier="ITEM-f0f32642-2060-4592-ba77-bdfedaf3798c" identifierref="RES-f0f32642-2060-4592-ba77-bdfedaf3798c" isvisible="true">
+          <title>Course Overview &amp; Syllabus Structure</title>
+        </item>
+        <item identifier="ITEM-page-mwsdj9j5-gpfz7gx3e" identifierref="RES-page-mwsdj9j5-gpfz7gx3e" isvisible="true">
+          <title>Module 1: Foundations and Definitions of the Legacy Process</title>
+          <item identifier="ITEM-page-mwsdkd55-wvxozei0l" identifierref="RES-page-mwsdkd55-wvxozei0l" isvisible="true">
+            <title>Lesson 1.1: What is Legacy Work? Understanding the Scope</title>
+          </item>
+          <item identifier="ITEM-page-mwsdmdmh-24z8jwcjn" identifierref="RES-page-mwsdmdmh-24z8jwcjn" isvisible="true">
+            <title>Lesson 1.2: Conceptual Frameworks — Dignity Therapy, Life Review, and Ethical Wills</title>
+          </item>
+        </item>
+        <item identifier="ITEM-page-mwsdpdu5-cwph8jq6g" identifierref="RES-page-mwsdpdu5-cwph8jq6g" isvisible="true">
+          <title>Module 2: The Evidence Base — Why Legacy Work Matters</title>
+          <item identifier="ITEM-page-mwsdpo9z-4e10ju95w" identifierref="RES-page-mwsdpo9z-4e10ju95w" isvisible="true">
+            <title>Lesson 2.1: Psychosocial, Existential, and Dignity Outcomes for the Client</title>
+          </item>
+          <item identifier="ITEM-page-mwsdrii5-nsu5o4xfv" identifierref="RES-page-mwsdrii5-nsu5o4xfv" isvisible="true">
+            <title>Lesson 2.2: Family Communication, Caregiver Burden, and Bereavement Support</title>
+          </item>
+        </item>
+        <item identifier="ITEM-page-mwsdtd98-wdfdgaiub" identifierref="RES-page-mwsdtd98-wdfdgaiub" isvisible="true">
+          <title>Module 3: Timing, Assessment, and Pacing — When to Begin</title>
+          <item identifier="ITEM-page-mwsdtka8-7s1bybp43" identifierref="RES-page-mwsdtka8-7s1bybp43" isvisible="true">
+            <title>Lesson 3.1: Readiness, Diagnosis Trajectory, and Clinical Nuances</title>
+          </item>
+          <item identifier="ITEM-page-mwsdv71o-jl8ot3d63" identifierref="RES-page-mwsdv71o-jl8ot3d63" isvisible="true">
+            <title>Lesson 3.2: Energy-Tiered Pacing &amp; &quot;Permission to Do Less&quot;</title>
+          </item>
+        </item>
+        <item identifier="ITEM-page-mwsdx27c-tp35375u0" identifierref="RES-page-mwsdx27c-tp35375u0" isvisible="true">
+          <title>Module 4: Facilitation in Practice — How to Do Legacy Work</title>
+          <item identifier="ITEM-page-mwsdxbpl-yxgtq6jq4" identifierref="RES-page-mwsdxbpl-yxgtq6jq4" isvisible="true">
+            <title>Lesson 4.1: Question Protocols and Conversational Interview Guides</title>
+          </item>
+          <item identifier="ITEM-page-mwsdzbr3-m8m2w5xge" identifierref="RES-page-mwsdzbr3-m8m2w5xge" isvisible="true">
+            <title>Lesson 4.2: Practical Modalities, Creative Projects, and Tools</title>
+          </item>
+          <item identifier="ITEM-page-mwse106z-7rshjnbdg" identifierref="RES-page-mwse106z-7rshjnbdg" isvisible="true">
+            <title>Lesson 4.3: Facilitator Dynamics, Emotional Boundaries, and Problem-Solving</title>
+          </item>
+        </item>
+        <item identifier="ITEM-page-mwse3lra-92xhlbane" identifierref="RES-page-mwse3lra-92xhlbane" isvisible="true">
+          <title>Complete Resource &amp; Reference List</title>
+        </item>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="RES-f0f32642-2060-4592-ba77-bdfedaf3798c" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwsdj9j5-gpfz7gx3e" type="webcontent" adlcp:scormtype="sco" href="html/module-1-foundations-and-definitions-of-the-legacy.html">
+      <file href="html/module-1-foundations-and-definitions-of-the-legacy.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwsdkd55-wvxozei0l" type="webcontent" adlcp:scormtype="sco" href="html/lesson-11-what-is-legacy-work-understanding-the-sc.html">
+      <file href="html/lesson-11-what-is-legacy-work-understanding-the-sc.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwsdmdmh-24z8jwcjn" type="webcontent" adlcp:scormtype="sco" href="html/lesson-12-conceptual-frameworks-dignity-therapy-li.html">
+      <file href="html/lesson-12-conceptual-frameworks-dignity-therapy-li.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwsdpdu5-cwph8jq6g" type="webcontent" adlcp:scormtype="sco" href="html/module-2-the-evidence-base-why-legacy-work-matters.html">
+      <file href="html/module-2-the-evidence-base-why-legacy-work-matters.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwsdpo9z-4e10ju95w" type="webcontent" adlcp:scormtype="sco" href="html/lesson-21-psychosocial-existential-and-dignity-out.html">
+      <file href="html/lesson-21-psychosocial-existential-and-dignity-out.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwsdrii5-nsu5o4xfv" type="webcontent" adlcp:scormtype="sco" href="html/lesson-22-family-communication-caregiver-burden-an.html">
+      <file href="html/lesson-22-family-communication-caregiver-burden-an.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwsdtd98-wdfdgaiub" type="webcontent" adlcp:scormtype="sco" href="html/module-3-timing-assessment-and-pacing-when-to-begi.html">
+      <file href="html/module-3-timing-assessment-and-pacing-when-to-begi.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwsdtka8-7s1bybp43" type="webcontent" adlcp:scormtype="sco" href="html/lesson-31-readiness-diagnosis-trajectory-and-clini.html">
+      <file href="html/lesson-31-readiness-diagnosis-trajectory-and-clini.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwsdv71o-jl8ot3d63" type="webcontent" adlcp:scormtype="sco" href="html/lesson-32-energy-tiered-pacing-permission-to-do-le.html">
+      <file href="html/lesson-32-energy-tiered-pacing-permission-to-do-le.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwsdx27c-tp35375u0" type="webcontent" adlcp:scormtype="sco" href="html/module-4-facilitation-in-practice-how-to-do-legacy.html">
+      <file href="html/module-4-facilitation-in-practice-how-to-do-legacy.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwsdxbpl-yxgtq6jq4" type="webcontent" adlcp:scormtype="sco" href="html/lesson-41-question-protocols-and-conversational-in.html">
+      <file href="html/lesson-41-question-protocols-and-conversational-in.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwsdzbr3-m8m2w5xge" type="webcontent" adlcp:scormtype="sco" href="html/lesson-42-practical-modalities-creative-projects-a.html">
+      <file href="html/lesson-42-practical-modalities-creative-projects-a.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwse106z-7rshjnbdg" type="webcontent" adlcp:scormtype="sco" href="html/lesson-43-facilitator-dynamics-emotional-boundarie.html">
+      <file href="html/lesson-43-facilitator-dynamics-emotional-boundarie.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="RES-page-mwse3lra-92xhlbane" type="webcontent" adlcp:scormtype="sco" href="html/complete-resource-reference-list.html">
+      <file href="html/complete-resource-reference-list.html"/>
+      <dependency identifierref="COMMON_FILES"/>
+    </resource>
+    <resource identifier="COMMON_FILES" type="webcontent" adlcp:scormtype="asset">
+      <file href="content/css/base.css"/>
+      <file href="content/resources/End-of-Life Doula Legacy Facilitation Checklist &amp; Intake Assessment Protocol.pdf"/>
+      <file href="content/resources/MWDA logo.jpg"/>
+      <file href="idevices/file-attachment/file-attachment.css"/>
+      <file href="idevices/file-attachment/file-attachment.html"/>
+      <file href="idevices/file-attachment/file-attachment.js"/>
+      <file href="idevices/text/exequextsq.svg"/>
+      <file href="idevices/text/text.css"/>
+      <file href="idevices/text/text.html"/>
+      <file href="idevices/text/text.js"/>
+      <file href="imslrm.xml"/>
+      <file href="libs/SCOFunctions.js"/>
+      <file href="libs/SCORM_API_wrapper.js"/>
+      <file href="libs/bootstrap/bootstrap.bundle.min.js"/>
+      <file href="libs/bootstrap/bootstrap.min.css"/>
+      <file href="libs/common.js"/>
+      <file href="libs/common_i18n.js"/>
+      <file href="libs/exe_atools/exe_atools.css"/>
+      <file href="libs/exe_atools/exe_atools.js"/>
+      <file href="libs/exe_atools/exe_atools.png"/>
+      <file href="libs/exe_atools/exe_atools_ah.woff2"/>
+      <file href="libs/exe_atools/exe_atools_ah_ext.woff2"/>
+      <file href="libs/exe_atools/exe_atools_mo.woff2"/>
+      <file href="libs/exe_atools/exe_atools_mo_cy.woff2"/>
+      <file href="libs/exe_atools/exe_atools_mo_cy_ext.woff2"/>
+      <file href="libs/exe_atools/exe_atools_mo_ext.woff2"/>
+      <file href="libs/exe_atools/exe_atools_mo_vi.woff2"/>
+      <file href="libs/exe_atools/exe_atools_od.woff2"/>
+      <file href="libs/exe_atools/exe_atools_od_b.woff2"/>
+      <file href="libs/exe_atools/exe_atools_od_bi.woff2"/>
+      <file href="libs/exe_atools/exe_atools_od_i.woff2"/>
+      <file href="libs/exe_export.js"/>
+      <file href="libs/favicon.ico"/>
+      <file href="libs/jquery/jquery.min.js"/>
+      <file href="theme/config.xml"/>
+      <file href="theme/icons/activity.png"/>
+      <file href="theme/icons/agreement.png"/>
+      <file href="theme/icons/alert.png"/>
+      <file href="theme/icons/arts.png"/>
+      <file href="theme/icons/ask.png"/>
+      <file href="theme/icons/book.png"/>
+      <file href="theme/icons/calculate.png"/>
+      <file href="theme/icons/case.png"/>
+      <file href="theme/icons/chrono.png"/>
+      <file href="theme/icons/collaborative.png"/>
+      <file href="theme/icons/competencies.png"/>
+      <file href="theme/icons/diary.png"/>
+      <file href="theme/icons/diary_alt.png"/>
+      <file href="theme/icons/discuss.png"/>
+      <file href="theme/icons/download.png"/>
+      <file href="theme/icons/draw.png"/>
+      <file href="theme/icons/english.png"/>
+      <file href="theme/icons/experiment.png"/>
+      <file href="theme/icons/explore.png"/>
+      <file href="theme/icons/file.png"/>
+      <file href="theme/icons/gallery.png"/>
+      <file href="theme/icons/geography.png"/>
+      <file href="theme/icons/guide.png"/>
+      <file href="theme/icons/history.png"/>
+      <file href="theme/icons/info.png"/>
+      <file href="theme/icons/interactive.png"/>
+      <file href="theme/icons/letters.png"/>
+      <file href="theme/icons/listen.png"/>
+      <file href="theme/icons/math.png"/>
+      <file href="theme/icons/music.png"/>
+      <file href="theme/icons/nature.png"/>
+      <file href="theme/icons/objectives.png"/>
+      <file href="theme/icons/observe.png"/>
+      <file href="theme/icons/passport.png"/>
+      <file href="theme/icons/perform.png"/>
+      <file href="theme/icons/piece.png"/>
+      <file href="theme/icons/pieces.png"/>
+      <file href="theme/icons/play.png"/>
+      <file href="theme/icons/present.png"/>
+      <file href="theme/icons/reflection.png"/>
+      <file href="theme/icons/roadmap.png"/>
+      <file href="theme/icons/share.png"/>
+      <file href="theme/icons/sport.png"/>
+      <file href="theme/icons/start.png"/>
+      <file href="theme/icons/stop.png"/>
+      <file href="theme/icons/suitcase.png"/>
+      <file href="theme/icons/technology.png"/>
+      <file href="theme/icons/think.png"/>
+      <file href="theme/icons/think_alt.png"/>
+      <file href="theme/icons/video.png"/>
+      <file href="theme/img/icons.png"/>
+      <file href="theme/img/licenses.gif"/>
+      <file href="theme/screenshot.png"/>
+      <file href="theme/style.css"/>
+      <file href="theme/style.js"/>
+    </resource>
+  </resources>
+</manifest>

@@ -14,6 +14,9 @@ check('missing header rejected', !(await verifyStripeSignature(payload, null, se
 check('multiple v1 sigs ok', await verifyStripeSignature(payload, `t=${t},v1=deadbeef,v1=${sig}`, secret, 300, t));
 check('origin allowed', pickOrigin('https://llb.example.com', 'https://llb.example.com,http://localhost:8000') === 'https://llb.example.com');
 check('foreign origin replaced', pickOrigin('https://evil.com', 'https://llb.example.com') === 'https://llb.example.com');
+check('path kept for GitHub Pages', pickOrigin('https://griffinjtravis78.github.io', 'https://griffinjtravis78.github.io/LLBProduction/') === 'https://griffinjtravis78.github.io/LLBProduction');
+check('foreign origin gets first base with path', pickOrigin('https://evil.com', 'https://griffinjtravis78.github.io/LLBProduction,http://localhost:8000') === 'https://griffinjtravis78.github.io/LLBProduction');
+check('localhost picks its own entry', pickOrigin('http://localhost:8000', 'https://griffinjtravis78.github.io/LLBProduction,http://localhost:8000') === 'http://localhost:8000');
 check('tier from price metadata', tierFromSubscription({ items: { data: [{ price: { metadata: { tier: '4' }, product: 'x' } }] } }) === 4);
 check('retired tier 5 not granted', tierFromSubscription({ items: { data: [{ price: { metadata: { tier: '5' }, product: 'llb_tier_5' } }] } }) === 0);
 check('tier from product id', tierFromSubscription({ items: { data: [{ price: { metadata: {}, product: 'llb_tier_3' } }] } }) === 3);
