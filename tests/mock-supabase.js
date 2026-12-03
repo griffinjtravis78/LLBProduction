@@ -11,6 +11,12 @@ export function createClient() {
       signInWithPassword: async ({ email }) => { const s = { user: { id: 'u1', email } }; sessionStorage.setItem('mocksession', JSON.stringify(s)); return { data: { session: s } }; },
       signUp: async () => ({ data: {} }),
     },
+    functions: {
+      async invoke(fn, { body } = {}) {
+        sessionStorage.setItem('__invoked', JSON.stringify({ fn, body }));
+        return { data: { url: '/index.html?stripe=' + fn }, error: null };
+      },
+    },
     from(table) {
       const filters = [];
       const q = {

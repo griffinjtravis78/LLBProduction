@@ -1,0 +1,106 @@
+// POST /functions/v1/stripe-webhook   (called by Stripe, not by customers)
+// The ONLY place that changes a customer's tier, storage quota and
+// Legacy Forever credits. Every request's signature is verified.
+import { createClient } from 'jsr:@supabase/supabase-js@2';
+import { verifyStripeSignature, tierFromSubscription, QUOTA_BYTES, PLAN_STATUSES_WITH_ACCESS } from '../_shared/stripe.ts';
+
+const env = (k: string) => Deno.env.get(k) ?? '';
+const admin = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'));
+const ok = (msg = 'ok') => new Response(msg, { status: 200 });
+
+async function findTenant(metaTenantId: string | undefined, customerId: string | undefined) {
+  if (metaTenantId) {
+    const { data } = await admin.from('tenants').select('id, stripe_subscription_id').eq('id', metaTenantId).maybeSingle();
+    if (data) return data;
+  }
+  if (customerId) {
+    const { data } = await admin.from('tenants').select('id, stripe_subscription_id').eq('stripe_customer_id', customerId).maybeSingle();
+    if (data) return data;
+  }
+  return null;
+}
+
+async function handleCheckoutCompleted(s: any) {
+  const tenantId = s.client_reference_id ?? s.metadata?.tenant_id;
+  if (!tenantId) return;
+  if (s.metadata?.kind === 'plan') {
+    if (s.payment_status === 'paid' || s.payment_status === 'no_payment_required') {
+      await admin.from('tenants').update({ setup_fee_paid: true, stripe_customer_id: s.customer }).eq('id', tenantId);
+    }
+  } else if (s.metadata?.kind === 'legacy_forever' && s.payment_status === 'paid') {
+    const qty = Number(s.metadata.quantity) || 0;
+    if (qty > 0) {
+      const { error } = await admin.rpc('add_legacy_forever_credits', {
+        p_tenant: tenantId, p_change: qty, p_reason: 'purchase', p_session: s.id, p_amount_cents: s.amount_total,
+      });
+      if (error) throw error;
+    }
+  }
+}
+
+async function handleSubscription(sub: any, deleted: boolean) {
+  const tenant = await findTenant(sub.metadata?.tenant_id, sub.customer);
+  if (!tenant) { console.warn('No tenant for subscription', sub.id); return; }
+  // Ignore late events about an older subscription the customer has since replaced.
+  if (tenant.stripe_subscription_id && tenant.stripe_subscription_id !== sub.id && deleted) return;
+
+  const hasAccess = !deleted && PLAN_STATUSES_WITH_ACCESS.includes(sub.status);
+  const tier = hasAccess ? tierFromSubscription(sub) : 0;
+  const item = sub.items?.data?.[0];
+  const periodEnd = item?.current_period_end ?? sub.current_period_end;
+
+  const { error } = await admin.from('tenants').update({
+    tier,
+    stripe_subscription_id: sub.id,
+    subscription_status: deleted ? 'canceled' : sub.status,
+    billing_interval: item?.price?.recurring?.interval ?? null,
+    current_period_end: periodEnd ? new Date(periodEnd * 1000).toISOString() : null,
+    cancel_at_period_end: !!sub.cancel_at_period_end,
+    storage_quota_bytes: QUOTA_BYTES[tier] ?? 0,
+  }).eq('id', tenant.id);
+  if (error) throw error;
+
+  if (tier >= 3) {   // Tier 3 includes 1 free Legacy Forever event, Tier 4 includes 3
+    const { error: e2 } = await admin.rpc('grant_complimentary_credits', { p_tenant: tenant.id, p_tier: tier });
+    if (e2) throw e2;
+  }
+}
+
+Deno.serve(async (req) => {
+  if (req.method !== 'POST') return new Response('Method not allowed', { status: 405 });
+  const payload = await req.text();
+  const secret = env('STRIPE_WEBHOOK_SECRET').trim();   // ignore stray spaces/newlines from pasting
+  const valid = await verifyStripeSignature(payload, req.headers.get('Stripe-Signature'), secret);
+  if (!valid) {
+    // Diagnostics only: never logs the secret itself.
+    console.warn('Stripe signature check failed', JSON.stringify({
+      secretSet: secret.length > 0, startsWithWhsec: secret.startsWith('whsec_'), secretLength: secret.length,
+      hasSignatureHeader: !!req.headers.get('Stripe-Signature'),
+    }));
+    return new Response('Invalid signature', { status: 400 });
+  }
+
+  const event = JSON.parse(payload);
+  const { data: seen } = await admin.from('stripe_events').select('id').eq('id', event.id).maybeSingle();
+  if (seen) return ok('duplicate');
+
+  try {
+    switch (event.type) {
+      case 'checkout.session.completed':
+      case 'checkout.session.async_payment_succeeded':
+        await handleCheckoutCompleted(event.data.object); break;
+      case 'customer.subscription.created':
+      case 'customer.subscription.updated':
+        await handleSubscription(event.data.object, false); break;
+      case 'customer.subscription.deleted':
+        await handleSubscription(event.data.object, true); break;
+      default:
+        return ok('ignored');
+    }
+  } catch (e) {
+    console.error('Webhook failed', event.type, e);
+    return new Response('Webhook handler error', { status: 500 });   // Stripe will retry
+  }
+  await admin.from('stripe_events').insert({ id: event.id, type: event.type });
+  return ok();
+});
