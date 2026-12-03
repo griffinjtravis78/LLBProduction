@@ -1,4 +1,4 @@
-# LLBProduction — Life's Legacy Blueprint
+# LLBProduction — Life • Legacy • Bereavement
 
 Legacy and estate-preparation web app. A division of Simmons & Griffin Ventures.
 
@@ -45,7 +45,7 @@ Stripe's billing portal. Server code lives in `supabase/functions/`:
 
 Prices are found by `lookup_key` (`llb_tier_2_monthly`, `llb_tier_2_setup`,
 `llb_lf_event_t3`, …), so prices can change in Stripe without code changes.
-First-time setup: see `docs/STRIPE-SETUP.md`.
+First-time setup: see `docs/STRIPE-SETUP.md`. Product decisions: `docs/DECISIONS.md`.
 
 ## Changing the database
 

@@ -220,7 +220,7 @@ async function main() {
   const def = findModule(new URLSearchParams(location.search).get('m'));
   if (!def) { root.append(el('p', { class: 'text-red-600', text: 'Module not found.' }), el('a', { href: 'index.html', class: 'text-blue-900 underline', text: 'Back to Dashboard' })); return; }
 
-  document.title = `Module ${def.code}: ${def.title} - Life's Legacy Blueprint`;
+  document.title = `Module ${def.code}: ${def.title} - Life • Legacy • Bereavement`;
   const session = await requireSession();
   if (!session) return;
 
@@ -240,7 +240,7 @@ async function main() {
   if (tier < def.minTier) {
     root.append(el('div', { class: 'p-4 rounded-lg bg-gray-50 border text-gray-700 space-y-2' }, [
       el('p', { text: tier === 0
-        ? '🔒 Choose a plan to start your Legacy Blueprint.'
+        ? '🔒 Choose a plan to start building your legacy.'
         : `🔒 This module is included with Tier ${def.minTier} and above.` }),
       el('a', { href: 'plans.html', class: 'inline-block text-sm bg-blue-900 text-white font-medium px-4 py-2 rounded-lg', text: tier === 0 ? 'Choose a plan' : 'See plans' }),
     ]), navBar(def));
