@@ -8,8 +8,17 @@ export function createClient() {
     auth: {
       getSession: async () => ({ data: { session: session() } }),
       signOut: async () => sessionStorage.removeItem('mocksession'),
-      signInWithPassword: async ({ email }) => { const s = { user: { id: 'u1', email } }; sessionStorage.setItem('mocksession', JSON.stringify(s)); return { data: { session: s } }; },
-      signUp: async () => ({ data: {} }),
+      signInWithPassword: async ({ email, password }) => {
+        if (password === 'wrong-password') return { data: {}, error: { message: 'Invalid login credentials' } };
+        const s = { user: { id: 'u1', email } }; sessionStorage.setItem('mocksession', JSON.stringify(s)); return { data: { session: s }, error: null };
+      },
+      signUp: async ({ email, options }) => {
+        // Mirrors the handle_new_user trigger: account row from sign-up metadata, tier 0.
+        sessionStorage.setItem('__signup', JSON.stringify({ email, options }));
+        store.tenants = [{ id: 'u1', tier: 0, legacy_forever_credits: 0, ...options.data }]; save();
+        const s = { user: { id: 'u1', email } }; sessionStorage.setItem('mocksession', JSON.stringify(s));
+        return { data: { session: s }, error: null };
+      },
     },
     functions: {
       async invoke(fn, { body } = {}) {

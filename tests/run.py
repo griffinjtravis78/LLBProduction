@@ -47,6 +47,46 @@ with sync_playwright() as p:
     pg.goto(B + 'module.html?m=3.0'); pg.wait_for_url('**/index.html?signin=required'); pg.wait_for_timeout(300)
     check('signed-out user sent to sign-in with note', 'Please sign in' in pg.inner_text('#message'))
 
+    # ---- registration: one path, account -> plan -> Module 1.0 ----
+    pg.evaluate("sessionStorage.clear()")
+    pg.goto(B + 'index.html'); pg.wait_for_selector('#login-form')
+    pg.click('#tab-signup')
+    check('sign-up shows the 3 steps', 'Choose plan' in pg.inner_text('#signup-form'))
+    pg.fill('#su-first', 'Ruth Ann'); pg.fill('#su-last', 'Miller'); pg.fill('#su-city', 'Neosho'); pg.select_option('#su-state', 'MO')
+    pg.fill('#su-email', 'ruthann@example.com'); pg.fill('#su-password', 'short')
+    pg.click('#signup-form button[type=submit]'); pg.wait_for_timeout(300)
+    check('sign-up blocked until password is 8+ characters and box ticked', 'index.html' in pg.url)
+    pg.fill('#su-password', 'Testing123'); pg.check('#su-agree')
+    pg.click('#signup-form button[type=submit]'); pg.wait_for_url('**/plans.html?welcome=1')
+    su = pg.evaluate("JSON.parse(sessionStorage.getItem('__signup'))")
+    check('sign-up sends name, city, state once', su['options']['data'] == {'first_name': 'Ruth Ann', 'last_name': 'Miller', 'city': 'Neosho', 'state': 'MO'})
+    check('confirmation email link returns to plan step', su['options']['emailRedirectTo'].endswith('/plans.html?welcome=1'))
+    pg.wait_for_selector('#plans button')
+    check('new account lands on step 2 (choose plan)', pg.locator('#steps').is_visible() and 'Choose plan' in pg.inner_text('#steps'))
+    # simulate Stripe confirming payment while the page waits
+    pg.goto(B + 'plans.html?checkout=success'); pg.wait_for_timeout(500)
+    pg.evaluate("Object.assign(window.__mockdb.tenants[0], {tier: 1, subscription_status: 'active', billing_interval: 'month', current_period_end: '2027-01-02T00:00:00Z', stripe_customer_id: 'cus_1'}); sessionStorage.setItem('mockdb', JSON.stringify(window.__mockdb))")
+    pg.wait_for_selector('#start-module-1', timeout=8000)
+    check('after payment: step 3 + "Start Module 1.0" shown', '✓ Choose plan' in pg.inner_text('#steps'))
+    pg.wait_for_url('**/module.html?m=1.0&welcome=1', timeout=8000); pg.wait_for_selector('form')
+    check('auto-continues to Module 1.0 with welcome note', 'Step 3 of 3' in pg.inner_text('#module-root'))
+    check('Module 1.0 pre-filled from sign-up (no retyping)', pg.locator('[data-key=legal_name]').input_value() == 'Ruth Ann Miller'
+          and pg.locator('section').nth(1).locator('[data-key=city]').input_value() == 'Neosho'
+          and pg.locator('section').nth(1).locator('[data-key=state]').input_value() == 'MO')
+
+    # ---- sign in routing ----
+    pg.evaluate("sessionStorage.clear(); sessionStorage.setItem('mockdb', JSON.stringify({tenants:[{id:'u1',tier:0}], modules_data:[]}))")
+    pg.goto(B + 'index.html'); pg.wait_for_selector('#login-form')
+    pg.fill('#login-email', 'a@example.com'); pg.fill('#login-password', 'wrong-password'); pg.click('#login-form button[type=submit]'); pg.wait_for_timeout(300)
+    check('wrong password: friendly message', 'don’t match' in pg.inner_text('#message'))
+    pg.fill('#login-password', 'Testing123'); pg.click('#login-form button[type=submit]'); pg.wait_for_url('**/plans.html?welcome=1')
+    check('sign-in with no plan goes straight to choose plan', True)
+    pg.evaluate("sessionStorage.setItem('mockdb', JSON.stringify({tenants:[{id:'u1',tier:2,first_name:'Gloria',last_name:'Nguyen'}], modules_data:[]})); sessionStorage.removeItem('mocksession')")
+    pg.goto(B + 'index.html'); pg.wait_for_selector('#login-form')
+    pg.fill('#login-email', 'g@example.com'); pg.fill('#login-password', 'Testing123'); pg.click('#login-form button[type=submit]')
+    pg.wait_for_selector('#module-list li')
+    check('sign-in with a plan shows dashboard and name', 'Gloria Nguyen' in pg.inner_text('#auth-status'))
+
     # ---- dashboard with no plan (tier 0) ----
     seed(pg, 0, [])
     pg.goto(B + 'index.html'); pg.wait_for_selector('#module-list li')

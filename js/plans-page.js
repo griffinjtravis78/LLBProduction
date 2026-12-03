@@ -113,11 +113,14 @@ async function main() {
   tenant = await loadTenant(session.user.id);
   if (!tenant) { showMessage(message, 'Account not found. Please sign out and back in.', 'error'); return; }
   interval = tenant.billing_interval === 'year' ? 'year' : 'month';
+  const params = new URLSearchParams(location.search);
+  const onboarding = params.get('welcome') === '1' || !hasPlan(tenant);
+  if (onboarding) document.getElementById('steps').hidden = false;
 
   document.getElementById('pick-month').onclick = () => { interval = 'month'; renderPlans(); };
   document.getElementById('pick-year').onclick = () => { interval = 'year'; renderPlans(); };
 
-  const result = new URLSearchParams(location.search).get('checkout');
+  const result = params.get('checkout');
   if (result === 'cancel') showMessage(message, 'Checkout canceled. Nothing was charged.', 'info');
   if (result === 'success') {
     showMessage(message, 'Payment received. Updating your plan…', 'ok');
@@ -128,7 +131,21 @@ async function main() {
       const fresh = await loadTenant(session.user.id);
       if (fresh && JSON.stringify(fresh) !== before) { tenant = fresh; break; }
     }
-    showMessage(message, hasPlan(tenant) ? `You’re on Tier ${tenant.tier}. Your modules are unlocked.` : 'Payment received. If your plan doesn’t show yet, refresh in a minute.', 'ok');
+    if (hasPlan(tenant)) {
+      // Step 3: hand off straight to the first module.
+      document.getElementById('steps').hidden = false;
+      document.getElementById('step-plan').className = 'text-green-700 font-semibold';
+      document.getElementById('step-plan').textContent = '✓ Choose plan';
+      document.getElementById('step-start').className = 'font-semibold text-blue-900';
+      message.className = '';
+      message.replaceChildren(el('div', { class: 'p-4 rounded-lg bg-green-50 border border-green-200 text-green-900 flex flex-wrap justify-between items-center gap-3' }, [
+        el('span', { text: `You’re on Tier ${tenant.tier}. Your modules are unlocked. Taking you to Module 1.0…` }),
+        el('a', { id: 'start-module-1', href: 'module.html?m=1.0&welcome=1', class: 'bg-blue-900 text-white font-medium px-4 py-2 rounded-lg', text: 'Start Module 1.0 →' }),
+      ]));
+      setTimeout(() => location.assign('module.html?m=1.0&welcome=1'), 4000);
+    } else {
+      showMessage(message, 'Payment received. If your plan doesn’t show yet, refresh in a minute.', 'ok');
+    }
   }
 
   renderCurrent(); renderPlans(); renderLegacyForever();

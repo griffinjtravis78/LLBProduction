@@ -7,6 +7,14 @@ export default {
   summary: 'Core profile, primary residence, family roster, and professional contacts',
   intro: 'Establish your core profile, primary residence, family roster, and professional contacts to initialize your legacy blueprint.',
   minTier: 1,
+  // Carry sign-up answers forward so nothing is typed twice.
+  prefill: t => {
+    const real = v => (v && !['New', 'User', 'Pending'].includes(v) ? v : '');
+    return {
+      legal_name: [real(t.first_name), real(t.last_name)].filter(Boolean).join(' '),
+      residence: { street: '', city: real(t.city), state: real(t.city) ? t.state : '', zip: '' },
+    };
+  },
   sections: [
     { kind: 'fields', fields: [
       { key: 'legal_name', label: 'Primary Legal Name', type: 'text', required: true, placeholder: 'Full Legal Name' },

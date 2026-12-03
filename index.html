@@ -19,35 +19,78 @@
 
     <main class="max-w-3xl mx-auto px-4 py-12 flex-grow w-full">
         <div class="bg-white shadow rounded-lg p-8 border border-gray-200">
-            <h2 class="text-2xl font-semibold mb-2 text-gray-800">Platform Access</h2>
-            <p class="text-gray-600 mb-6">Secure end-to-end estate planning, secure vault storage, and professional roster assignments.</p>
-            
-            <!-- Auth Form Container -->
-            <div id="auth-container" class="space-y-4">
-                <!-- Tabs for Sign In vs Create Account -->
-                <div class="flex border-b border-gray-200 mb-4">
-                    <button type="button" id="tab-login" class="flex-1 py-2 text-center font-medium text-blue-900 border-b-2 border-blue-900 transition">Sign In</button>
-                    <button type="button" id="tab-signup" class="flex-1 py-2 text-center font-medium text-gray-500 hover:text-gray-700 transition">Create Account</button>
+            <div id="auth-container">
+                <h2 class="text-2xl font-semibold mb-2 text-gray-800">Welcome to LLB</h2>
+                <p class="text-gray-600 mb-6">Organize your life, your legacy, and your wishes in one secure place.</p>
+
+                <div class="flex border-b border-gray-200 mb-6" role="tablist">
+                    <button type="button" id="tab-login" role="tab" class="flex-1 py-2 text-center font-medium">Sign In</button>
+                    <button type="button" id="tab-signup" role="tab" class="flex-1 py-2 text-center font-medium">Create Account</button>
                 </div>
 
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
-                    <input type="email" id="email" placeholder="Enter your email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
-                    <input type="password" id="password" placeholder="Enter your password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                </div>
-                <button id="auth-action-btn" class="w-full bg-blue-900 text-white font-medium py-2 rounded-lg hover:bg-blue-800 transition">Sign In</button>
+                <!-- Sign in -->
+                <form id="login-form" class="space-y-4">
+                    <div>
+                        <label for="login-email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                        <input type="email" id="login-email" autocomplete="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="login-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                        <input type="password" id="login-password" autocomplete="current-password" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <button type="submit" class="w-full bg-blue-900 text-white font-medium py-2 rounded-lg hover:bg-blue-800 disabled:opacity-60">Sign In</button>
+                </form>
+
+                <!-- Create account: everything we need, asked once -->
+                <form id="signup-form" class="space-y-4" hidden>
+                    <ol class="flex items-center gap-2 text-xs text-gray-500 mb-2" aria-label="Steps">
+                        <li class="font-semibold text-blue-900">① Create account</li><li>→</li>
+                        <li>② Choose plan</li><li>→</li>
+                        <li>③ Start your legacy</li>
+                    </ol>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="su-first" class="block text-sm font-medium text-gray-700 mb-1">First Name *</label>
+                            <input id="su-first" autocomplete="given-name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                        </div>
+                        <div>
+                            <label for="su-last" class="block text-sm font-medium text-gray-700 mb-1">Last Name *</label>
+                            <input id="su-last" autocomplete="family-name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                        </div>
+                        <div>
+                            <label for="su-city" class="block text-sm font-medium text-gray-700 mb-1">City *</label>
+                            <input id="su-city" autocomplete="address-level2" required class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                        </div>
+                        <div>
+                            <label for="su-state" class="block text-sm font-medium text-gray-700 mb-1">State *</label>
+                            <select id="su-state" autocomplete="address-level1" required class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white"></select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="su-email" class="block text-sm font-medium text-gray-700 mb-1">Email Address *</label>
+                        <input type="email" id="su-email" autocomplete="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                    </div>
+                    <div>
+                        <label for="su-password" class="block text-sm font-medium text-gray-700 mb-1">Password *</label>
+                        <input type="password" id="su-password" autocomplete="new-password" required minlength="8" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                        <p class="text-xs text-gray-500 mt-1">At least 8 characters.</p>
+                    </div>
+                    <label class="flex items-start gap-2 text-sm text-gray-700">
+                        <input type="checkbox" id="su-agree" required class="mt-1 h-4 w-4">
+                        <span>I understand LLB helps me organize my information and wishes. It is not a law firm and does not give legal, tax, or medical advice.</span>
+                    </label>
+                    <button type="submit" class="w-full bg-blue-900 text-white font-medium py-2 rounded-lg hover:bg-blue-800 disabled:opacity-60">Create Account &amp; Choose a Plan</button>
+                </form>
             </div>
-            <div id="message" class="mt-4 text-sm font-medium"></div>
 
-            <div id="nav-modules" class="mt-8 hidden border-t border-gray-200 pt-6">
+            <div id="message" class="mt-4 text-sm font-medium" role="status"></div>
+
+            <div id="nav-modules" class="hidden">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-lg font-semibold text-gray-800">Your Legacy Modules</h3>
-                    <div class="flex items-center">
-                    <a href="plans.html" class="text-xs bg-white hover:bg-gray-50 text-blue-900 font-medium px-3 py-1.5 rounded-lg border border-blue-900 transition mr-2">Plans &amp; Billing</a>
-                    <button id="logout-btn" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium px-3 py-1.5 rounded-lg border border-gray-300 transition">Sign Out</button>
+                    <div class="flex items-center gap-2">
+                        <a href="plans.html" class="text-xs bg-white hover:bg-gray-50 text-blue-900 font-medium px-3 py-1.5 rounded-lg border border-blue-900">Plans &amp; Billing</a>
+                        <button id="logout-btn" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium px-3 py-1.5 rounded-lg border border-gray-300">Sign Out</button>
                     </div>
                 </div>
                 <div id="plan-banner"></div>
@@ -60,152 +103,6 @@
         © 2026 Life • Legacy • Bereavement (LLB), a Simmons &amp; Griffin Ventures company. All rights reserved.
     </footer>
 
-    <script type="module">
-        import { supabase } from './js/supabase-config.js';
-        import { el } from './js/core.js';
-        import { MODULES, effectiveTier } from './js/modules/registry.js';
-
-        // Dashboard list is built from the module registry, with locks for modules above the plan.
-        async function renderModules(session) {
-            const { data: tenant } = await supabase.from('tenants').select('tier').eq('id', session.user.id).maybeSingle();
-            const tier = effectiveTier(tenant?.tier);
-            document.getElementById('plan-banner').replaceChildren(tier === 0
-                ? el('div', { class: 'mb-4 p-4 rounded-lg bg-blue-50 border border-blue-200 text-sm text-blue-900 flex flex-wrap justify-between items-center gap-3' }, [
-                    el('span', { text: 'Welcome! Choose a plan to unlock your Legacy Modules.' }),
-                    el('a', { href: 'plans.html', class: 'bg-blue-900 text-white font-medium px-4 py-2 rounded-lg', text: 'Choose a plan' }),
-                  ])
-                : '');
-            const list = document.getElementById('module-list');
-            list.replaceChildren(...MODULES.map(m => {
-                const locked = tier < m.minTier;
-                return el('li', {}, el('a', { href: `module.html?m=${m.code}`, 'data-module': m.code, class: 'text-blue-900 hover:text-blue-700 font-medium flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-blue-300 transition shadow-sm' + (locked ? ' opacity-70' : '') }, [
-                    el('div', {}, [
-                        el('span', { class: 'block font-semibold', text: `Module ${m.code}: ${m.title}` }),
-                        el('span', { class: 'text-xs text-gray-500', text: locked ? `Included with Tier ${m.minTier}+ · ${m.summary}` : m.summary }),
-                    ]),
-                    el('span', { class: 'text-blue-900 font-bold', text: locked ? '🔒' : '→' }),
-                ]));
-            }));
-        }
-
-        const authActionBtn = document.getElementById('auth-action-btn');
-        const emailInput = document.getElementById('email');
-        const passwordInput = document.getElementById('password');
-        const messageDiv = document.getElementById('message');
-        const authStatus = document.getElementById('auth-status');
-        const navModules = document.getElementById('nav-modules');
-        const authContainer = document.getElementById('auth-container');
-        const tabLogin = document.getElementById('tab-login');
-        const tabSignup = document.getElementById('tab-signup');
-        const logoutBtn = document.getElementById('logout-btn');
-
-        let isSignUpMode = false;
-
-        // Toggle between Sign In and Create Account modes
-        tabLogin.addEventListener('click', () => {
-            isSignUpMode = false;
-            tabLogin.className = 'flex-1 py-2 text-center font-medium text-blue-900 border-b-2 border-blue-900 transition';
-            tabSignup.className = 'flex-1 py-2 text-center font-medium text-gray-500 hover:text-gray-700 transition';
-            authActionBtn.textContent = 'Sign In';
-            messageDiv.textContent = '';
-        });
-
-        tabSignup.addEventListener('click', () => {
-            isSignUpMode = true;
-            tabSignup.className = 'flex-1 py-2 text-center font-medium text-blue-900 border-b-2 border-blue-900 transition';
-            tabLogin.className = 'flex-1 py-2 text-center font-medium text-gray-500 hover:text-gray-700 transition';
-            authActionBtn.textContent = 'Create Account';
-            messageDiv.textContent = '';
-        });
-
-        function updateUIAfterLogin(session) {
-            if (!session || !session.user) return;
-            authStatus.textContent = `Signed in: ${session.user.email}`;
-            authContainer.style.display = 'none';
-            navModules.classList.remove('hidden');
-            renderModules(session);
-        }
-
-        // Check active session on page load
-        async function checkSession() {
-            const { data: { session } } = await supabase.auth.getSession();
-            if (session) {
-                updateUIAfterLogin(session);
-            }
-        }
-
-        checkSession();
-
-        // BL-10: explain why a module page sent the user back here
-        if (new URLSearchParams(location.search).get('signin') === 'required') {
-            messageDiv.textContent = 'Please sign in to open your Legacy Modules.';
-            messageDiv.className = 'mt-4 text-sm font-medium text-blue-900';
-        }
-
-        // Handle Sign In / Sign Up Action
-        authActionBtn.addEventListener('click', async () => {
-            const email = emailInput.value.trim();
-            const password = passwordInput.value;
-
-            if (!email || !password) {
-                messageDiv.textContent = 'Please enter both email and password.';
-                messageDiv.className = 'mt-4 text-sm font-medium text-red-600';
-                return;
-            }
-
-            authActionBtn.disabled = true;
-            authActionBtn.textContent = isSignUpMode ? 'Creating account...' : 'Signing in...';
-            messageDiv.textContent = '';
-
-            if (isSignUpMode) {
-                const { data, error } = await supabase.auth.signUp({
-                    email,
-                    password
-                });
-
-                if (error) {
-                    messageDiv.textContent = error.message;
-                    messageDiv.className = 'mt-4 text-sm font-medium text-red-600';
-                    authActionBtn.disabled = false;
-                    authActionBtn.textContent = 'Create Account';
-                } else {
-                    // Immediately authenticate after sign-up to capture the session
-                    const { data: loginData, error: loginError } = await supabase.auth.signInWithPassword({
-                        email,
-                        password
-                    });
-
-                    if (loginError) {
-                        messageDiv.textContent = 'Account created! Please switch to Sign In and log in.';
-                        messageDiv.className = 'mt-4 text-sm font-medium text-green-600';
-                        authActionBtn.disabled = false;
-                        authActionBtn.textContent = 'Create Account';
-                    } else if (loginData?.session) {
-                        updateUIAfterLogin(loginData.session);
-                    }
-                }
-            } else {
-                const { data, error } = await supabase.auth.signInWithPassword({
-                    email,
-                    password
-                });
-
-                if (error) {
-                    messageDiv.textContent = error.message;
-                    messageDiv.className = 'mt-4 text-sm font-medium text-red-600';
-                    authActionBtn.disabled = false;
-                    authActionBtn.textContent = 'Sign In';
-                } else if (data?.session) {
-                    updateUIAfterLogin(data.session);
-                }
-            }
-        });
-
-        // Handle Logout
-        logoutBtn.addEventListener('click', async () => {
-            await supabase.auth.signOut();
-            location.reload();
-        });
-    </script>
+    <script type="module" src="js/index-page.js"></script>
 </body>
 </html>
