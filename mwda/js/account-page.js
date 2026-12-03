@@ -112,7 +112,7 @@ function setPhoto(url) {
 
 function fill(p) {
   for (const k of ['first_name', 'last_name', 'credentials', 'city', 'zip', 'service_radius_miles', 'years_experience',
-    'bio', 'outside_certifications', 'public_email', 'public_phone', 'website']) form.elements[k].value = p[k] ?? '';
+    'bio', 'outside_certifications', 'public_email', 'public_phone', 'website', 'hourly_rate']) form.elements[k].value = p[k] ?? '';
   stateSel.value = p.state ?? '';
   form.elements.languages.value = (p.languages ?? []).join(', ');
   for (const box of form.querySelectorAll('input[name=services]')) box.checked = (p.services ?? []).includes(box.value);
@@ -162,6 +162,7 @@ form.addEventListener('submit', async e => {
     public_email: f.public_email.value.trim() || null, public_phone: f.public_phone.value.trim() || null, website: website || null,
     offers_virtual: f.offers_virtual.checked, accepting_clients: f.accepting_clients.checked, published: f.published.checked,
     photo_url: photoUrl,
+    hourly_rate: f.hourly_rate.value === '' ? null : Math.max(0, Math.min(1000, Math.round(Number(f.hourly_rate.value)))),
   };
   message(out, 'Saving…');
   const { data, error } = await supabase.from('doula_profiles').upsert(row).select().single();
@@ -172,3 +173,49 @@ form.addEventListener('submit', async e => {
     ? 'Saved. Your profile will appear in the directory once your plan is active.'
     : row.published ? 'Saved. Your profile is live in the directory.' : 'Saved. Your profile is hidden until you turn on "Show my profile".', 'ok');
 });
+
+// ---------- Certification summary ----------
+async function renderCertification() {
+  const { data: s } = await supabase.rpc('my_certification_status');
+  const c = s?.checklist ?? {};
+  const keys = ['membership', 'agreements', 'contact', 'identity', 'background', 'training', 'insurance'];
+  const done = keys.filter(k => c[k] === true).length;
+  document.getElementById('certification').replaceChildren(
+    el('div', { class: 'flex flex-wrap items-center justify-between gap-3' }, [
+      el('div', {}, [
+        el('h2', { class: 'text-xl font-semibold', text: 'MWDA certification' }),
+        el('p', { class: 'text-sm text-slate-600', text: s?.certified ? `★ Certified through ${fmtDate(s.certified_until)}`
+          : `${done} of ${keys.length} requirements complete${s?.status_note ? ' · MWDA left you a message' : ''}` }),
+      ]),
+      el('a', { href: MWDA_BASE + 'onboarding.html', class: 'px-4 py-2 rounded-md bg-mwda-gold text-white font-medium', text: s?.certified ? 'View checklist' : 'Open my checklist' }),
+    ]),
+  );
+}
+
+// ---------- Family requests shared with me ----------
+const LABEL = { now: 'Right away', weeks: 'Next few weeks', months: 'Next few months', planning_ahead: 'Planning ahead', after_a_death: 'After a death',
+  myself: 'For themselves', loved_one: 'For a loved one', phone: 'Phone', text: 'Text', email: 'Email' };
+async function renderCareRequests() {
+  const { data } = await supabase.rpc('my_care_requests');
+  if (!data?.length) return;
+  const host = document.getElementById('care-requests');
+  host.classList.remove('hidden');
+  host.replaceChildren(
+    el('h2', { class: 'text-xl font-semibold', text: 'Family requests shared with you' }),
+    el('p', { class: 'text-sm text-slate-600', text: 'These families agreed to let MWDA share their request with you. Please contact them within two business days, and keep their information private.' }),
+    el('ul', { class: 'mt-4 space-y-3' }, data.map(r => el('li', { class: 'border border-slate-200 rounded-lg p-4 text-sm' }, [
+      el('div', { class: 'flex flex-wrap justify-between gap-2' }, [
+        el('strong', { text: `${r.first_name} ${r.last_name} · ${[r.city, r.state].filter(Boolean).join(', ')}` }),
+        el('span', { class: 'text-slate-500', text: `${new Date(r.created_at).toLocaleDateString()} · ${r.status}` }),
+      ]),
+      el('div', { class: 'mt-1', text: `${LABEL[r.request_for] ?? ''}${r.person_relationship ? ' (' + r.person_relationship + ')' : ''} · ${LABEL[r.timeframe] ?? r.timeframe}${r.on_hospice === 'yes' ? ' · on hospice' : ''}` }),
+      el('div', { class: 'mt-1 text-slate-700', text: 'Needs: ' + (r.needs ?? []).join('; ') }),
+      r.notes ? el('div', { class: 'mt-1 text-slate-700 whitespace-pre-line', text: r.notes }) : null,
+      el('div', { class: 'mt-2' }, [`Prefers ${LABEL[r.preferred_contact] ?? r.preferred_contact}${r.best_time ? ', ' + r.best_time : ''}: `,
+        el('a', { class: 'text-mwda-slate underline', href: `tel:${(r.phone ?? '').replace(/[^0-9+]/g, '')}`, text: r.phone }), ' · ',
+        el('a', { class: 'text-mwda-slate underline', href: `mailto:${r.email}`, text: r.email })]),
+    ]))),
+  );
+}
+renderCertification();
+renderCareRequests();

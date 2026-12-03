@@ -42,6 +42,10 @@ Deno.serve(async (req) => {
     if (body.action === 'checkout') {
       const plan = body.plan === 'listing' ? 'listing' : body.plan === 'member' ? 'member' : null;
       if (!plan) return json({ error: 'Choose MWDA Membership or Listing Only.' }, 400, origin);
+      // Screening questions must be answered (and eligible) before we take any payment.
+      const { data: canBuy, error: scrErr } = await admin.rpc('can_purchase_mwda_plan', { p_user: user.id });
+      if (scrErr) throw scrErr;
+      if (!canBuy) return json({ error: 'Please complete the MWDA screening questions before choosing a plan.', needsScreening: true }, 403, origin);
       if (m && PLAN_STATUSES_WITH_ACCESS.includes(m.status) &&
           (!m.current_period_end || new Date(m.current_period_end) > new Date())) {
         return json({ error: 'You already have an active plan. Use Manage Billing to change or cancel it.', usePortal: true }, 409, origin);

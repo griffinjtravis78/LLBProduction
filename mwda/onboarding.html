@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certification Checklist — MWDA</title>
+  <link rel="icon" href="assets/mwda-seal.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { 'mwda-slate': '#2C5B8A', 'mwda-gold': '#C9A24E', 'mwda-ink': '#2F3B48', 'mwda-cream': '#F7F3EA' } } } };</script>
+  <link rel="stylesheet" href="assets/legal.css">
+</head>
+<body class="bg-mwda-cream text-mwda-ink min-h-screen">
+  <div id="test-banner"></div>
+  <header id="site-header" class="border-b border-slate-200 bg-white"></header>
+  <main class="max-w-4xl mx-auto px-4 py-8 space-y-5">
+    <div>
+      <p class="text-sm font-semibold tracking-widest text-mwda-gold uppercase">MWDA Certified End-of-Life Doula</p>
+      <h1 class="text-3xl font-semibold">Certification checklist</h1>
+      <p class="mt-1 text-slate-600">Work through the items in any order. Your progress saves as you go. Everything except your directory profile stays private between you and MWDA reviewers.</p>
+    </div>
+    <section id="status" class="bg-white rounded-xl border border-slate-200 p-5"></section>
+    <nav id="overview" class="bg-white rounded-xl border border-slate-200 p-5"></nav>
+
+    <section id="sec-membership" class="bg-white rounded-xl border border-slate-200 p-5"></section>
+
+    <section id="sec-documents" class="bg-white rounded-xl border border-slate-200 p-5">
+      <h2 class="text-xl font-semibold">Agreements and disclosures</h2>
+      <p class="text-sm text-slate-600">Read each document, then type your full legal name to sign. Your signature, the date and time, and the document version are recorded.</p>
+      <div id="docs" class="mt-4 space-y-3"></div>
+    </section>
+
+    <section id="sec-contact" class="bg-white rounded-xl border border-slate-200 p-5">
+      <h2 class="text-xl font-semibold">Contact details and practice information</h2>
+      <p class="text-sm text-slate-600">Your legal name, home address and personal phone are kept in MWDA records only. Your public email and hourly rate appear on your directory profile.</p>
+      <form id="contact-form" class="mt-4 space-y-3">
+        <div class="grid sm:grid-cols-3 gap-3">
+          <label class="text-sm">Legal first name *<input name="legal_first" required maxlength="80" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+          <label class="text-sm">Middle name<input name="legal_middle" maxlength="80" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+          <label class="text-sm">Legal last name *<input name="legal_last" required maxlength="80" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+        </div>
+        <label class="block text-sm">Home street address *<input name="home_street" required maxlength="160" autocomplete="street-address" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+        <div class="grid sm:grid-cols-4 gap-3">
+          <label class="text-sm sm:col-span-2">City *<input name="home_city" required maxlength="80" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+          <label class="text-sm">State *<select name="home_state" required class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"><option value="">Choose…</option></select></label>
+          <label class="text-sm">ZIP *<input name="home_zip" required maxlength="10" pattern="\d{5}(-\d{4})?" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <label class="text-sm">Personal phone (private) *<input name="personal_phone" type="tel" required maxlength="40" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+          <label class="text-sm">Public email (shown on profile) *<input name="public_email" type="email" required maxlength="200" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+          <label class="text-sm">Hourly rate you charge (USD) *<input name="hourly_rate" type="number" min="0" max="1000" step="1" required class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+        </div>
+        <button class="px-4 py-2 rounded-md bg-mwda-slate text-white font-medium hover:bg-mwda-ink">Save contact details</button>
+        <p id="contact-msg"></p>
+      </form>
+    </section>
+
+    <section id="sec-identity" class="bg-white rounded-xl border border-slate-200 p-5"></section>
+    <section id="sec-background" class="bg-white rounded-xl border border-slate-200 p-5"></section>
+    <section id="sec-training" class="bg-white rounded-xl border border-slate-200 p-5"></section>
+
+    <section id="sec-insurance" class="bg-white rounded-xl border border-slate-200 p-5">
+      <h2 class="text-xl font-semibold">Insurance</h2>
+      <p class="text-sm text-slate-600">General liability insurance is required (professional liability is strongly recommended). Policy details stay private; your profile shows an "Insured" badge once MWDA verifies your certificate.</p>
+      <p id="ins-status" class="mt-2 text-sm"></p>
+      <form id="ins-form" class="mt-3 space-y-3">
+        <div class="grid sm:grid-cols-3 gap-3">
+          <label class="text-sm">Policy type *<select name="ins_policy_type" required class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2">
+            <option value="">Choose…</option><option>General liability</option><option>General + professional liability</option><option>Business owner's policy (BOP)</option><option>Other</option></select></label>
+          <label class="text-sm">Insurance company *<input name="ins_carrier" required maxlength="120" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+          <label class="text-sm">Policy number *<input name="ins_policy_number" required maxlength="60" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+        </div>
+        <div class="grid sm:grid-cols-4 gap-3">
+          <label class="text-sm">Per occurrence ($) *<input name="ins_per_occurrence" type="number" min="0" step="1000" required class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+          <label class="text-sm">Aggregate ($) *<input name="ins_aggregate" type="number" min="0" step="1000" required class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+          <label class="text-sm">Effective date *<input name="ins_effective" type="date" required class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+          <label class="text-sm">Expiration date *<input name="ins_expires" type="date" required class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+        </div>
+        <label class="block text-sm">Certificate of insurance (PDF, JPG or PNG, up to 10 MB) *
+          <input id="coi" type="file" accept="application/pdf,image/jpeg,image/png" class="block mt-1 text-sm"></label>
+        <p id="coi-current" class="text-sm text-slate-600"></p>
+        <button class="px-4 py-2 rounded-md bg-mwda-slate text-white font-medium hover:bg-mwda-ink">Save insurance</button>
+        <p id="ins-msg"></p>
+      </form>
+    </section>
+
+    <section id="sec-submit" class="bg-white rounded-xl border border-slate-200 p-5"></section>
+  </main>
+  <script type="module" src="js/onboarding-page.js"></script>
+</body>
+</html>

@@ -14,6 +14,8 @@
   <main class="max-w-5xl mx-auto px-4 py-8 space-y-6">
     <div id="welcome"></div>
     <section id="membership" class="bg-white rounded-xl border border-slate-200 p-6"></section>
+    <section id="certification" class="bg-white rounded-xl border border-slate-200 p-6"></section>
+    <section id="care-requests" class="hidden bg-white rounded-xl border border-slate-200 p-6"></section>
     <section id="training" class="bg-white rounded-xl border border-slate-200 p-6"></section>
 
     <section class="bg-white rounded-xl border border-slate-200 p-6">
@@ -56,6 +58,8 @@
         <label class="block text-sm">Other certifications and training
           <textarea name="outside_certifications" maxlength="1000" rows="2" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2" placeholder="e.g. INELDA End-of-Life Doula, 2023"></textarea>
         </label>
+        <label class="block text-sm max-w-xs">Hourly rate (USD, shown on your profile)
+          <input name="hourly_rate" type="number" min="0" max="1000" step="1" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
         <div class="grid sm:grid-cols-3 gap-3">
           <label class="text-sm">Public email<input name="public_email" type="email" maxlength="200" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
           <label class="text-sm">Public phone<input name="public_phone" type="tel" maxlength="40" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>

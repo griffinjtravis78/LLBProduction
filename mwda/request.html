@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request a Doula — MWDA</title>
+  <link rel="icon" href="assets/mwda-seal.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { 'mwda-slate': '#2C5B8A', 'mwda-gold': '#C9A24E', 'mwda-ink': '#2F3B48', 'mwda-cream': '#F7F3EA' } } } };</script>
+  <link rel="stylesheet" href="assets/legal.css">
+</head>
+<body class="bg-mwda-cream text-mwda-ink min-h-screen">
+  <div id="test-banner"></div>
+  <header id="site-header" class="border-b border-slate-200 bg-white"></header>
+  <main class="max-w-3xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-semibold">Request end-of-life doula support</h1>
+    <p class="mt-2 text-slate-600">Tell us a little about your situation. An MWDA coordinator will reach out within two business days to help you find the right doula. There is no cost to make a request.</p>
+    <p class="mt-2 text-sm rounded-md bg-red-50 border border-red-200 text-red-900 p-3">If someone is in a medical emergency, call 911. If you or someone you love is in crisis, call or text 988.</p>
+
+    <div id="doula-card" class="hidden mt-5 bg-white rounded-xl border border-mwda-slate p-4"></div>
+
+    <form id="req-form" class="mt-6 space-y-6" novalidate>
+      <fieldset class="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
+        <legend class="px-1 text-lg font-semibold">Your contact information</legend>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <label class="text-sm">First name *<input name="first_name" required maxlength="80" autocomplete="given-name" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+          <label class="text-sm">Last name *<input name="last_name" required maxlength="80" autocomplete="family-name" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+        </div>
+        <label class="block text-sm">Street address<input name="street" maxlength="160" autocomplete="street-address" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+        <div class="grid sm:grid-cols-4 gap-3">
+          <label class="text-sm sm:col-span-2">City *<input name="city" required maxlength="80" autocomplete="address-level2" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+          <label class="text-sm">State *<select name="state" required class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"><option value="">Choose…</option></select></label>
+          <label class="text-sm">ZIP *<input name="zip" required pattern="\d{5}(-\d{4})?" maxlength="10" autocomplete="postal-code" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <label class="text-sm">Phone *<input name="phone" type="tel" required minlength="7" maxlength="40" autocomplete="tel" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+          <label class="text-sm">Email *<input name="email" type="email" required maxlength="200" autocomplete="email" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <label class="text-sm">Best way to reach you<select name="preferred_contact" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2">
+            <option value="phone">Phone call</option><option value="text">Text message</option><option value="email">Email</option></select></label>
+          <label class="text-sm">Best time to reach you<input name="best_time" maxlength="80" placeholder="e.g. weekday evenings" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
+        <legend class="px-1 text-lg font-semibold">Who needs support?</legend>
+        <div class="flex flex-wrap gap-6 text-sm">
+          <label class="flex items-center gap-2"><input type="radio" name="request_for" value="myself" required> For myself</label>
+          <label class="flex items-center gap-2"><input type="radio" name="request_for" value="loved_one"> For a loved one</label>
+        </div>
+        <div id="loved-one" class="hidden space-y-3">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <label class="text-sm">Their first name<input name="person_name" maxlength="120" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+            <label class="text-sm">Your relationship to them<select name="person_relationship" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2">
+              <option value="">Choose…</option><option>Spouse or partner</option><option>Parent</option><option>Child</option><option>Sibling</option><option>Grandparent</option><option>Other relative</option><option>Friend</option><option>Caregiver or guardian</option><option>Other</option></select></label>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-3">
+            <label class="text-sm sm:col-span-2">Where they live (city)<input name="person_city" maxlength="80" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+            <label class="text-sm">State<select name="person_state" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"><option value="">Same as mine</option></select></label>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <label class="text-sm">Where is care happening?<select name="care_setting" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2">
+            <option value="">Choose…</option><option value="home">Their own home</option><option value="family_home">A family member's home</option><option value="hospital">Hospital</option>
+            <option value="hospice_house">Hospice house</option><option value="nursing_facility">Nursing facility</option><option value="assisted_living">Assisted living</option><option value="other">Other</option><option value="unsure">Not sure yet</option></select></label>
+          <label class="text-sm">Receiving hospice care?<select name="on_hospice" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2">
+            <option value="">Choose…</option><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Not sure</option></select></label>
+          <label class="text-sm">When is support needed? *<select name="timeframe" required class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2">
+            <option value="">Choose…</option><option value="now">Right away</option><option value="weeks">Within the next few weeks</option><option value="months">Within the next few months</option>
+            <option value="planning_ahead">Planning ahead</option><option value="after_a_death">After a death has happened</option></select></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
+        <legend class="px-1 text-lg font-semibold">What would you like help with? *</legend>
+        <p class="text-sm text-slate-600">Check all that apply.</p>
+        <div id="needs" class="grid sm:grid-cols-2 gap-x-6 gap-y-2"></div>
+      </fieldset>
+
+      <fieldset class="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
+        <legend class="px-1 text-lg font-semibold">Life • Legacy • Bereavement (LLB)</legend>
+        <p class="text-sm text-slate-600">LLB is secure online software that helps families organize end-of-life wishes, important documents, legacy stories and after-death tasks. Many MWDA doulas use it with families.</p>
+        <div class="flex flex-wrap gap-6 text-sm">Do you have an active LLB account? *
+          <label class="flex items-center gap-2"><input type="radio" name="llb_account" value="yes" required> Yes</label>
+          <label class="flex items-center gap-2"><input type="radio" name="llb_account" value="no"> No</label>
+          <label class="flex items-center gap-2"><input type="radio" name="llb_account" value="not_sure"> Not sure</label>
+        </div>
+        <label id="llb-interest-wrap" class="hidden flex gap-2 text-sm"><input type="checkbox" name="llb_interest" class="mt-1"> I'd like to learn more about LLB (optional — you never need LLB to work with a doula).</label>
+      </fieldset>
+
+      <fieldset class="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
+        <legend class="px-1 text-lg font-semibold">Preferences (optional)</legend>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <label class="text-sm">Language(s) spoken at home<input name="languages" maxlength="120" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+          <label class="text-sm">Budget for doula services (per hour)<select name="budget" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2">
+            <option value="">Choose…</option><option value="under_40">Under $40</option><option value="40_to_60">$40–$60</option><option value="60_to_80">$60–$80</option><option value="over_80">Over $80</option>
+            <option value="not_sure">Not sure</option><option value="need_low_cost">I need low-cost or volunteer support</option></select></label>
+        </div>
+        <label class="block text-sm">Cultural, faith or spiritual traditions the doula should honor<textarea name="cultural_spiritual" maxlength="500" rows="2" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></textarea></label>
+        <label class="block text-sm">Anything you'd like in a doula (for example gender, experience with dementia, pediatric, LGBTQ+ affirming, veteran families)<textarea name="doula_preferences" maxlength="500" rows="2" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></textarea></label>
+        <label class="flex gap-2 text-sm"><input type="checkbox" name="virtual_ok" class="mt-1"> Virtual (phone or video) support is fine</label>
+        <label class="block text-sm">How did you hear about MWDA?<input name="how_heard" maxlength="120" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></label>
+        <label class="block text-sm">Anything else you'd like us to know? Please don't include medical records, Social Security numbers or financial account numbers.<textarea name="notes" maxlength="3000" rows="4" class="mt-1 w-full border border-slate-300 rounded-md px-3 py-2"></textarea></label>
+        <label class="hidden" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      </fieldset>
+
+      <fieldset class="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
+        <legend class="px-1 text-lg font-semibold">Before you send</legend>
+        <details class="border border-slate-200 rounded-lg p-4" id="disclosure-box">
+          <summary class="cursor-pointer font-medium">Read: Choosing a Doula — Important Information for Families</summary>
+          <div id="family-doc" class="mt-3 text-sm text-slate-700 max-h-96 overflow-y-auto"></div>
+        </details>
+        <label class="flex gap-2 text-sm"><input type="checkbox" name="ack_disclosure" required class="mt-1"> I have read <em>Choosing a Doula</em> and understand that doulas are independent, provide non-medical support, and that I choose and contract with a doula directly. *</label>
+        <label class="flex gap-2 text-sm"><input type="checkbox" name="consent_contact" required class="mt-1"> MWDA may contact me by phone, text or email about this request. *</label>
+        <label class="flex gap-2 text-sm"><input type="checkbox" name="consent_share_with_doula" class="mt-1"> MWDA may share this request with the doula I chose or with doulas MWDA suggests, so they can contact me.</label>
+        <button class="px-6 py-3 rounded-md bg-mwda-slate text-white font-medium hover:bg-mwda-ink">Send my request</button>
+        <p id="req-msg"></p>
+      </fieldset>
+    </form>
+
+    <section id="thanks" class="hidden mt-6 bg-white rounded-xl border border-emerald-200 p-6">
+      <h2 class="text-2xl font-semibold">Thank you — we received your request</h2>
+      <p class="mt-2 text-slate-700">An MWDA coordinator will contact you within two business days. If your needs change or become urgent, you can send another request at any time.</p>
+      <a href="index.html" class="inline-block mt-4 text-mwda-slate underline">Back to the doula directory</a>
+    </section>
+  </main>
+  <script type="module" src="js/request-page.js"></script>
+</body>
+</html>

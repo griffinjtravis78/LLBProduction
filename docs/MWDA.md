@@ -44,3 +44,33 @@ progress. Fine for the prototype; before certification goes live, add a server-g
 ## Tests
 - `tests/mwda-rls-checks.sql` — 21 database security checks; always rolls back.
 - `tests/run_mwda.py` — 43 browser checks with a Supabase stand-in, including the real SCORM courses.
+
+## Certification, onboarding and family intake (Dec 2026)
+
+**Doula path:** create account → screening questions + refund terms (before any payment; `submit_doula_screening`, enforced again in `mwda-billing` via `can_purchase_mwda_plan`) → choose plan → `onboarding.html` checklist.
+
+The checklist covers:
+- signed documents (`mwda/legal/*.html`, versions in `mwda_documents`)
+- private contact info, public email and hourly rate
+- Stripe Identity driver's license check (`mwda-identity`, result through `stripe-webhook`)
+- background check consent
+- required courses (the LLB course is listed as "coming soon")
+- insurance details and certificate upload (private `doula-private` bucket)
+- submit for review
+
+**Reviewer console** (`mwda/admin/`), for people in `mwda_staff`:
+- doula queue and private detail, with screening answers
+- background results (entered by hand until a screening company is chosen)
+- FCRA pre-adverse/adverse notice templates (`mwda/legal/templates/`)
+- insurance verification, monitoring alerts
+- decisions: certify for 1 year, needs fix, suspend, revoke, deny, reinstate
+- family-request inbox
+- reviewer management (admins only)
+
+**Families:** `request.html` intake (optionally `?doula=<id>` from "Request this doula"). The family acknowledges the family disclosure. A request reaches a doula only if the family consented to sharing it.
+
+**Public:** directory and profile pages show Certified-through date, Insured, hourly rate and course badges.
+
+All legal text is a DRAFT for attorney review.
+
+**Tests:** `python3 tests/run_mwda.py` (browser, mocked backend).

@@ -73,6 +73,7 @@ export async function renderHeader(active) {
     class: `px-3 py-2 rounded-md text-sm font-medium ${active === key ? 'bg-mwda-slate text-white' : 'text-mwda-ink hover:bg-mwda-cream'}` });
   const nav = el('nav', { class: 'flex flex-wrap items-center gap-1' }, [
     link('index.html#find', 'Find a Doula', 'find'),
+    link('request.html', 'Request Support', 'request'),
     link('join.html', 'For Doulas', 'join'),
     link('learn/index.html', 'Training', 'learn'),
     session ? link('account.html', 'My Account', 'account') : link('join.html?signin=1', 'Sign In', 'signin'),
@@ -107,3 +108,36 @@ export async function callBilling(body) {
   }
   return data;
 }
+
+// ---------- Documents (text lives in mwda/legal/*.html; versions in mwda_documents) ----------
+export async function loadDoc(key, target) {
+  const res = await fetch(`${MWDA_BASE}legal/${key}.html`);
+  const html = res.ok ? await res.text() : '<p>Document not available.</p>';
+  if (target) { target.innerHTML = html; target.classList.add('legal'); }   // our own static files, not user content
+  return html;
+}
+
+// ---------- Pre-payment screening questions (version 2026-12-03) ----------
+// expect: the answer that keeps an applicant eligible. "review" items never block purchase.
+export const SCREENING_QUESTIONS = [
+  { key: 'age_18', expect: 'yes', text: 'Are you 18 years of age or older?' },
+  { key: 'has_gov_id', expect: 'yes', text: 'Do you have a valid, unexpired driver’s license or state-issued photo ID?' },
+  { key: 'agrees_background', expect: 'yes', text: 'Will you consent to a criminal background check through a licensed screening company?' },
+  { key: 'agrees_monitoring', expect: 'yes', text: 'If you are certified, will you consent to ongoing criminal-record monitoring for as long as you are certified?' },
+  { key: 'can_get_insurance', expect: 'yes', review: true, text: 'Do you have, or can you obtain, general liability insurance for your doula work?' },
+  { key: 'agrees_nonmedical', expect: 'yes', text: 'Do you agree to provide only non-medical doula support (no medications, clinical care, or legal, financial or mental-health advice)?' },
+  { key: 'conviction_7yr', expect: 'no', text: 'In the past 7 years, have you been convicted of, or pled guilty or no contest to, any crime involving theft or fraud; abuse, neglect or exploitation of a child, older adult or vulnerable adult; violence (including domestic violence or weapons offenses); stalking or harassment; or any sex offense?' },
+  { key: 'pending_charge', expect: 'no', text: 'Do you currently have a pending criminal charge for any of the offenses listed above?' },
+  { key: 'registry_listing', expect: 'no', text: 'Are you currently listed on any sex-offender registry, or on any state or federal abuse, neglect or exclusion list (for example a state employee disqualification list or the federal OIG exclusion list)?' },
+  { key: 'abuse_finding', expect: 'no', text: 'Has any court or government agency ever made a substantiated finding that you abused, neglected or exploited a child, older adult or vulnerable adult?' },
+  { key: 'license_discipline', expect: 'no', review: true, text: 'Has any professional license or certification you held (for example nursing, CNA, social work or doula) ever been suspended, revoked, or surrendered during an investigation?' },
+  { key: 'prior_removal', expect: 'no', review: true, text: 'Have you ever been removed or dismissed from a doula, hospice-volunteer or caregiving organization for misconduct?' },
+  { key: 'truthful', expect: 'yes', text: 'Do you confirm that all of your answers are true and complete, and that you will tell MWDA promptly if any answer changes?' },
+];
+
+export async function latestScreening(userId) {
+  const { data } = await supabase.from('doula_screenings').select('*').eq('user_id', userId)
+    .order('created_at', { ascending: false }).limit(1);
+  return data?.[0] ?? null;
+}
+export const screeningValid = s => !!s && s.eligible && (Date.now() - new Date(s.created_at).getTime()) < 180 * 864e5;
