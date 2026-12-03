@@ -59,17 +59,24 @@
     <script type="module">
         import { supabase } from './js/supabase-config.js';
         import { el } from './js/core.js';
-        import { MODULES } from './js/modules/registry.js';
+        import { MODULES, effectiveTier } from './js/modules/registry.js';
 
-        // Dashboard list is built from the module registry
-        document.getElementById('module-list').append(...MODULES.map(m =>
-            el('li', {}, el('a', { href: `module.html?m=${m.code}`, class: 'text-blue-900 hover:text-blue-700 font-medium flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-blue-300 transition shadow-sm' }, [
-                el('div', {}, [
-                    el('span', { class: 'block font-semibold', text: `Module ${m.code}: ${m.title}` }),
-                    el('span', { class: 'text-xs text-gray-500', text: m.summary }),
-                ]),
-                el('span', { class: 'text-blue-900 font-bold', text: '→' }),
-            ]))));
+        // Dashboard list is built from the module registry, with locks for modules above the plan.
+        async function renderModules(session) {
+            const { data: tenant } = await supabase.from('tenants').select('tier').eq('id', session.user.id).maybeSingle();
+            const tier = effectiveTier(tenant?.tier);
+            const list = document.getElementById('module-list');
+            list.replaceChildren(...MODULES.map(m => {
+                const locked = tier < m.minTier;
+                return el('li', {}, el('a', { href: `module.html?m=${m.code}`, 'data-module': m.code, class: 'text-blue-900 hover:text-blue-700 font-medium flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-blue-300 transition shadow-sm' + (locked ? ' opacity-70' : '') }, [
+                    el('div', {}, [
+                        el('span', { class: 'block font-semibold', text: `Module ${m.code}: ${m.title}` }),
+                        el('span', { class: 'text-xs text-gray-500', text: locked ? `Included with Tier ${m.minTier}+ · ${m.summary}` : m.summary }),
+                    ]),
+                    el('span', { class: 'text-blue-900 font-bold', text: locked ? '🔒' : '→' }),
+                ]));
+            }));
+        }
 
         const authActionBtn = document.getElementById('auth-action-btn');
         const emailInput = document.getElementById('email');
@@ -106,6 +113,7 @@
             authStatus.textContent = `Signed in: ${session.user.email}`;
             authContainer.style.display = 'none';
             navModules.classList.remove('hidden');
+            renderModules(session);
         }
 
         // Check active session on page load
