@@ -40,7 +40,7 @@ def seed(pg, session=True, plan=None, extra=None):
         db['doula_memberships'] = [{'user_id': 'u1', 'plan': plan, 'status': 'active', 'current_period_end': '2099-01-01T00:00:00Z', 'cancel_at_period_end': False}]
         db['doula_profiles'] = [{'id': 'u1', 'first_name': 'Test', 'last_name': 'Doula', 'city': 'Joplin', 'state': 'MO', 'services': [], 'languages': ['English']}]
     db.update(extra or {})
-    pg.goto(B + 'assets/mwda-mark.png')   # neutral same-origin page, so no app code rewrites the store
+    pg.goto(B + 'assets/mwda-seal.png')   # neutral same-origin page, so no app code rewrites the store
     pg.evaluate("""([s, db]) => { sessionStorage.clear();
       if (s) sessionStorage.setItem('mocksession', JSON.stringify({user:{id:'u1',email:'doula@example.com'}}));
       sessionStorage.setItem('mockdb', JSON.stringify(db)); }""", [session, db])

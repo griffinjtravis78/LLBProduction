@@ -81,7 +81,7 @@ export async function renderHeader(active) {
     onclick: async () => { await supabase.auth.signOut(); location.href = MWDA_BASE + 'index.html'; } }));
   host.replaceChildren(el('div', { class: 'max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3' }, [
     el('a', { href: MWDA_BASE + 'index.html', class: 'flex items-center gap-3' }, [
-      el('img', { src: MWDA_BASE + 'assets/mwda-mark.png', alt: '', class: 'h-9 w-auto' }),
+      el('img', { src: MWDA_BASE + 'assets/mwda-seal.png', alt: '', class: 'h-12 w-12' }),
       el('span', { class: 'leading-tight' }, [
         el('span', { class: 'block text-lg font-semibold text-mwda-ink', text: 'Midwestern Doula Association' }),
         el('span', { class: 'block text-xs tracking-wide text-mwda-slate', text: 'End-of-life doulas · Training · Directory' }),

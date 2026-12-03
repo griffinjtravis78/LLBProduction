@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Certificate — Midwestern Doula Association</title>
-  <link rel="icon" href="../assets/mwda-mark.png">
+  <link rel="icon" href="../assets/mwda-seal.png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config = { theme: { extend: { colors: { 'mwda-slate': '#4A6585', 'mwda-gold': '#C9A66B', 'mwda-ink': '#3F4A58', 'mwda-cream': '#F7F3EA' } } } };</script>
+  <script>tailwind.config = { theme: { extend: { colors: { 'mwda-slate': '#2C5B8A', 'mwda-gold': '#C9A24E', 'mwda-ink': '#2F3B48', 'mwda-cream': '#F7F3EA' } } } };</script>
   <style>@media print { .no-print { display: none !important; } body { background: #fff; } @page { size: landscape; margin: 0.5in; } }</style>
 </head>
 <body class="bg-mwda-cream text-mwda-ink min-h-screen">
@@ -39,7 +39,7 @@
           el('div', { class: `no-print mb-4 rounded-lg px-4 py-3 text-sm ${c.valid ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-900 border border-amber-200'}`,
             text: c.valid ? `✓ Verified: this certificate is valid until ${fmtDate(c.expires_at)}.` : `This certificate expired on ${fmtDate(c.expires_at)}.` }),
           el('article', { class: 'bg-white border-8 border-double border-mwda-gold rounded-xl px-10 py-12 text-center shadow-sm' }, [
-            el('img', { src: '../assets/mwda-mark.png', alt: '', class: 'h-16 mx-auto' }),
+            el('img', { src: '../assets/mwda-seal.png', alt: '', class: 'h-16 mx-auto' }),
             el('p', { class: 'mt-2 text-sm tracking-[0.3em] uppercase text-mwda-slate', text: 'Midwestern Doula Association' }),
             el('h1', { class: 'mt-6 text-4xl font-serif', text: 'Certificate of Completion' }),
             el('p', { class: 'mt-6 text-slate-600', text: 'This certifies that' }),
